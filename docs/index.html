@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Download Nova Code Forge: a desktop code editor with a built-in coding school. Windows, macOS and Linux.">
+<meta property="og:title" content="Nova Code Forge">
+<meta property="og:description" content="A desktop code editor with a built-in coding school: 1,849 lessons, 60 tools, a debugger and plugins.">
+<meta property="og:image" content="https://raw.githubusercontent.com/mark11gidley-ctrl/nova-code-forge/main/docs/banner.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<title>Nova Code Forge Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+
+/* VOICE occasion: a product download page, confident and warm
+   IDEA a forge: molten orange metal against charcoal, the app window as the glowing workpiece
+   PICTURE a faithful mock of the Nova Code Forge window: activity bar, a lesson panel, code with a passing check
+   COLOUR charcoal ground, molten orange lead, ember yellow support, cool steel blue for code
+   TYPE Sora 800 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: title and platform picker left, window right; phone: title, window, picker, then features */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#12100e);--panel:light-dark(#ffffff,#1b1815);--ink:light-dark(#1d1915,#f3ede6);--dim:light-dark(#6b6258,#a59b90);--line:light-dark(#e6ddd2,#2e2924);--hot:#ff5a14;--ember:#ffb627;--steel:#7cc4ff;--ok:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#3a1608 0%,#16110d 55%,#0f0c0a 100%);color:#f6efe7;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font:800 clamp(40px,6vw,64px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+h1 span{color:var(--hot)}
+.lead{font-size:18px;color:#d8cdc1;max-width:34em;margin:0 0 24px}
+h2{font:800 clamp(26px,3.2vw,36px)/1.1 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.dl{background:#1f1a16;border:1px solid #3a302a;border-radius:14px;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tabs button{min-height:44px;border:1px solid #3a302a;border-radius:9px;background:#272019;color:#d8cdc1;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#ff7a2e,#ff4d0d);color:#fff;border-color:#ff8c4a}
+.tabs button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #332a24}
+.file:first-of-type{border-top:0}
+.file b{color:#f6efe7;font-weight:600}.file a.get{text-decoration:none;color:inherit;border-radius:6px}.file a.get b{color:#ffb178;text-decoration:underline;text-underline-offset:3px}.file a.get:hover b{color:#fff}.file a.get:focus-visible{outline:3px solid var(--ember);outline-offset:2px}.file .sz{color:#bfb3a6;font-size:14px;white-space:nowrap;text-align:right}
+.file .what{color:#bfb3a6;font-size:14px;grid-column:1/-1}
+.file code{grid-column:1/-1;font:11px/1.4 'JetBrains Mono',monospace;color:#8d8276;overflow-wrap:anywhere}
+.rec{display:inline-block;background:#3a2a1e;color:var(--ember);border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+#note{font-size:14px;margin-top:10px;color:#e8dccf}
+.win{background:#1e1e1e;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #3b332d,0 0 90px -30px var(--hot);font:13px/1.6 'JetBrains Mono',monospace;color:#d4d4d4}
+.tb{display:flex;align-items:center;gap:8px;background:#2b2622;padding:8px 12px;font:12px Inter,sans-serif;color:#bdb2a6}
+.tb i{width:11px;height:11px;border-radius:50%;display:inline-block}.tb i:nth-child(1){background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.body{display:grid;grid-template-columns:40px minmax(0,0.9fr) minmax(0,1.4fr);min-height:340px}
+.act{background:#181513;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px;font-size:16px}
+.act span{opacity:.5}.act span.on{opacity:1;filter:drop-shadow(0 0 6px var(--hot))}
+.side{background:#221e1b;padding:12px;font:12px/1.5 Inter,sans-serif;color:#cfc4b8;border-right:1px solid #332c27}
+.side h5{margin:0 0 6px;font:600 11px Inter,sans-serif;color:#9d9185}
+.side p{margin:0 0 10px}.side .tag{display:inline-block;background:#3a2a1e;color:var(--ember);border-radius:4px;padding:0 6px;font-size:11px}
+.side .pb{height:5px;background:#3a332d;border-radius:3px;margin:4px 0 12px}.side .pb i{display:block;height:100%;width:38%;background:var(--hot);border-radius:3px}
+.code{padding:12px 14px;overflow:hidden;white-space:pre}
+.ln{color:#5a5550;display:inline-block;width:2ch;margin-right:12px;text-align:right}
+.k{color:#ff8a4c}.f{color:var(--ember)}.c{color:#7f776f}.n{color:var(--steel)}
+.out{border-top:1px solid #332c27;background:#191614;padding:8px 14px;font-size:12px;color:#9fdc8a}.out b{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.stats div{border-left:3px solid var(--hot);padding:4px 0 4px 14px}
+.stats b{display:block;font:800 clamp(28px,3.6vw,40px)/1.1 Sora,sans-serif;letter-spacing:-.02em}
+.stats span{color:var(--dim);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.feat h3{font:600 18px Sora,sans-serif;margin:0 0 8px}
+.feat ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px}.feat li{margin:3px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps div{border-top:2px solid var(--hot);padding-top:12px}
+.steps h3{font:600 18px Sora,sans-serif;margin:0 0 6px}
+.steps ol{margin:0;padding-left:20px;color:var(--dim);font-size:15px}.steps li{margin:4px 0}
+.steps code,.req code{font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.hist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:15px}
+.hist dt{font:600 15px Sora,sans-serif;color:var(--hot);white-space:nowrap}.hist dd{margin:0;color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.req{font-size:15px;color:var(--dim)}.req b{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.win{order:2}.pick{order:3}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.body{grid-template-columns:34px minmax(0,1fr)}.side{display:none}.feat,.two{grid-template-columns:minmax(0,1fr)}.code{font-size:12px}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="pick">
+      <h1>Nova Code <span>Forge</span></h1>
+      <p class="lead">A desktop code editor with a built-in coding school: 1,849 lessons in JavaScript and Python, a debugger, 60 developer tools and 59 guides. Runs on Windows, macOS and Linux, and works offline.</p>
+      <div class="dl">
+        <div class="tabs" role="tablist" aria-label="Choose your system">
+          <button role="tab" id="t-win" aria-selected="true" aria-controls="p-win">Windows</button>
+          <button role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac">macOS</button>
+          <button role="tab" id="t-linux" aria-selected="false" aria-controls="p-linux">Linux</button>
+        </div>
+        <div role="tabpanel" id="p-win" aria-labelledby="t-win">
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-Setup-8.1.0.exe"><b>⬇ NovaCodeForge-Setup-8.1.0.exe<span class="rec">recommended</span></b></a><span class="sz">85.0 MB</span><span class="what">Installer: Start menu, desktop shortcut, uninstaller. No admin rights needed.</span><code>SHA-256 7512dcf4da9bd805ecd4e7ef915c94e3beeb6c21ebaccdc6fbeb39379641e99b</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-portable.exe"><b>⬇ NovaCodeForge-8.1.0-portable.exe</b></a><span class="sz">84.7 MB</span><span class="what">Portable: runs from any folder or USB stick, nothing installed.</span><code>SHA-256 e57422a75eddc5317aad5d48f2c6a309bb758e5f62803cb0e518fc34cc845d46</code></div>
+        </div>
+        <div role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-mac-arm64.zip"><b>⬇ NovaCodeForge-8.1.0-mac-arm64.zip<span class="rec">M1 and newer</span></b></a><span class="sz">102.2 MB</span><span class="what">Apple Silicon Macs (M1, M2, M3, M4…).</span><code>SHA-256 30d9336cad46bde9dcf6f1dd5958656691cbff3d999b272bf674564b5b1c4868</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-mac-x64.zip"><b>⬇ NovaCodeForge-8.1.0-mac-x64.zip</b></a><span class="sz">106.9 MB</span><span class="what">Intel Macs.</span><code>SHA-256 ad3628b651cf3a952d141857bf4e10f96783f99bac0074edfccd2c66451debb1</code></div>
+        </div>
+        <div role="tabpanel" id="p-linux" aria-labelledby="t-linux" hidden>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-x86_64.AppImage"><b>⬇ NovaCodeForge-8.1.0-linux-x86_64.AppImage<span class="rec">any distro</span></b></a><span class="sz">111.9 MB</span><span class="what">One file: make it executable and run it.</span><code>SHA-256 8cbe3d649dc5e6f064765eb9b39721a5e3e99b3d41af05da62ed2b3c90984fc5</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-amd64.deb"><b>⬇ NovaCodeForge-8.1.0-linux-amd64.deb</b></a><span class="sz">84.8 MB</span><span class="what">Ubuntu, Debian, Mint, Pop!_OS: installs to /opt with a menu entry.</span><code>SHA-256 7f0d1c314c20fe7d8fe86ffe25c95d8fd43166f5d1d59bc71e7048826702a354</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-x64.tar.gz"><b>⬇ NovaCodeForge-8.1.0-linux-x64.tar.gz</b></a><span class="sz">106.4 MB</span><span class="what">Plain archive for any distro; run ./forge-code.</span><code>SHA-256 a7076abcd6d4ff79105cc99a1388e0f8d861a0173cd701b88089b582bba4940c</code></div>
+        </div>
+        <div id="note">Click a file to download it from the <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/tag/v8.1.0" style="color:#ffb178">official GitHub release</a>. Check its SHA-256 before running it.</div>
+      </div>
+    </div>
+    <div class="win" aria-label="Nova Code Forge window showing a lesson">
+      <div class="tb"><i></i><i></i><i></i><span style="margin-left:8px">first_occurrence.py — Nova Code Forge</span></div>
+      <div class="body">
+        <div class="act"><span>📁</span><span>🔍</span><span class="on">🎓</span><span>🗺️</span><span>🐞</span><span>🧰</span></div>
+        <div class="side">
+          <h5>Learn · Binary Search</h5>
+          <p><b style="color:#f6efe7">First occurrence</b> <span class="tag">py</span></p>
+          <p>Return the index of the first <code>x</code> in a sorted list, or −1.</p>
+          <h5>Interview prep path</h5><div class="pb"><i></i></div>
+          <h5>Today</h5><p>🔥 4-day streak · ⌨ 1h 12m</p>
+        </div>
+        <div>
+<div class="code"><span class="ln">1</span><span class="k">import</span> bisect
+<span class="ln">2</span>
+<span class="ln">3</span><span class="k">def</span> <span class="f">first_occurrence</span>(nums, x):
+<span class="ln">4</span>    i = bisect.<span class="f">bisect_left</span>(nums, x)
+<span class="ln">5</span>    <span class="k">if</span> i &lt; <span class="f">len</span>(nums) <span class="k">and</span> nums[i] == x:
+<span class="ln">6</span>        <span class="k">return</span> i
+<span class="ln">7</span>    <span class="k">return</span> <span class="n">-1</span>
+<span class="ln">8</span>
+<span class="ln">9</span><span class="c"># 🎓 bisect_left: first index where x fits</span></div>
+          <div class="out"><b>✔ 3/3 tests passed</b> · +10 XP · solved in 2:41</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="stats">
+    <div><b>1,849</b><span>lessons and quizzes</span></div>
+    <div><b>152</b><span>learning tracks</span></div>
+    <div><b>60</b><span>developer tools</span></div>
+    <div><b>59</b><span>guides and cheat sheets</span></div>
+    <div><b>7</b><span>example plugins, and a plugin API</span></div>
+    <div><b>3</b><span>systems: Windows, macOS, Linux</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Everything you need to write code and learn it</h2>
+  <div class="feat">
+    <div><h3>The editor</h3><ul><li>The same editor engine as VS Code, with IntelliSense</li><li>Run any file, built-in terminal, split view</li><li>Git: stage, branch, stash, blame, file history</li><li>Prettier, Emmet, snippets, local history</li><li>Themes plus a theme maker, custom shortcuts</li></ul></div>
+    <div><h3>The school</h3><ul><li>Every practice problem in both JavaScript and Python</li><li>9 learning paths from zero to interview-ready</li><li>51 quizzes, including predict-the-output drills</li><li>Timed challenges, XP, streaks, achievements</li><li>Learning games: Binary Blitz, Spot the Big-O</li></ul></div>
+    <div><h3>Help while you learn</h3><ul><li>Debugger for JavaScript and Python</li><li>Hover any keyword for a plain-English explanation</li><li>Error messages explained in plain words</li><li>Sorting visualizer, 17 example programs, glossary</li><li>Cheat sheet for whatever language you are writing</li></ul></div>
+    <div><h3>Build and share</h3><ul><li>Live web playground for HTML, CSS and JavaScript</li><li>Code snapshots: turn code into a shareable image</li><li>HTTP client and SQLite browser</li><li>60 tools: JSON, regex, subnets, time zones, colours…</li></ul></div>
+    <div><h3>Stay organised</h3><ul><li>To-do list and notes for each project</li><li>Coding-time tracker and progress dashboard</li><li>Clipboard history, bookmarks, pinned tabs</li><li>Export and import your progress</li></ul></div>
+    <div><h3>Plugins</h3><ul><li>Extend the app like VS Code: commands, shortcuts, panels, tools, autocomplete</li><li>7 example plugins in a one-click gallery</li><li>Full API guide built in; reload without restarting</li></ul></div>
+    <div><h3>Private by design</h3><ul><li>Runs offline; lessons check your code locally</li><li>No account, no sign-in, no tracking</li><li>Your files and stats stay on your computer</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Install</h2>
+  <div class="steps">
+    <div><h3>Windows</h3><ol><li>Run <b>NovaCodeForge-Setup-8.1.0.exe</b>.</li><li>If SmartScreen appears: More info → Run anyway (the app is not code-signed).</li><li>Choose a folder or keep the default, then Finish.</li><li>Uninstall any time from Settings → Apps.</li></ol></div>
+    <div><h3>macOS</h3><ol><li>Unzip and drag <b>Nova Code Forge</b> to Applications.</li><li>The app is not notarised, so the first time right-click it → Open → Open.</li><li>If macOS says it is “damaged”, run <code>xattr -cr "/Applications/Nova Code Forge.app"</code> in Terminal, then open it again.</li></ol></div>
+    <div><h3>Linux</h3><ol><li>AppImage: <code>chmod +x NovaCodeForge-8.1.0-linux-x86_64.AppImage</code>, then run it.</li><li>Debian/Ubuntu: <code>sudo apt install ./NovaCodeForge-8.1.0-linux-amd64.deb</code>, then open Nova Code Forge from the menu.</li><li>If the AppImage won’t start, install FUSE (<code>sudo apt install libfuse2</code>).</li></ol></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div><h2>Version history</h2>
+    <dl class="hist">
+      <dt>8.1</dt><dd>Plugins: a 🧩 Plugins view, a plugin API (commands, panels, status bar, tools, autocomplete, hovers, storage) and 7 example plugins</dd>
+      <dt>8.0</dt><dd>1,849 lessons; Explain My Code, spaced review of solved lessons, certificates, Bug Spotter game, study planner, TODO highlighting; 10 new tools and 10 new guides</dd>
+      <dt>7.0.1</dt><dd>Renamed from Nova Code Forge to Nova Code Forge; your settings and progress move over automatically</dd>
+      <dt>7.0</dt><dd>Windows, macOS and Linux builds with a real installer; 1,715 lessons; web playground, code snapshots, learning games, coding-time tracker, lesson finder, theme maker, 12 new tools, 13 new guides</dd>
+      <dt>6.0</dt><dd>1,507 lessons, learning paths, timed challenges, progress dashboard, learning hovers, glossary, sorting visualizer</dd>
+      <dt>5.0</dt><dd>To-do list, notes, flashcards, typing practice, clipboard history, JSON and CSV viewers, Git file history</dd>
+      <dt>4.0</dt><dd>HTTP client, SQLite browser, outline, error explainer, quizzes, 1,025 lessons</dd>
+      <dt>3.0</dt><dd>Prettier, Emmet, local history, Git staging and branches, themes, XP and achievements</dd>
+      <dt>2.0</dt><dd>JavaScript and Python debugger, tools, guides, 530 lessons</dd>
+      <dt>1.0</dt><dd>Editor, terminal, Git, run any language, first lessons</dd>
+    </dl></div>
+  <div class="req"><h2>Requirements</h2>
+    <p><b>Windows 10 or 11</b> (64-bit) · <b>macOS 11 Big Sur or newer</b> · <b>64-bit Linux</b> with a desktop (Ubuntu 20.04+, Debian 11+, Fedora and similar). About 300 MB of disk space.</p>
+    <p><b>Python lessons and the Python debugger</b> need Python 3. Nova Code Forge finds it automatically: <code>py -3</code> on Windows, <code>python3</code> on macOS and Linux.</p>
+    <p><b>Running .js files</b> outside lessons needs Node.js; JavaScript lessons run without it.</p>
+    <p><b>Check a file:</b> Windows <code>Get-FileHash file</code> · macOS <code>shasum -a 256 file</code> · Linux <code>sha256sum file</code>. It should match the SHA-256 shown above.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">Nova Code Forge 8.1.0 · built December 2026 · unsigned builds for Windows x64, macOS (Apple Silicon and Intel) and Linux x64</div></footer>
+
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const show = id => tabs.forEach(t => { const on = t.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.id));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n.id); n.focus(); } });
+  });
+  const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
+  show(/mac|iphone|ipad/.test(ua) ? 't-mac' : /linux|x11|cros/.test(ua) && !/android/.test(ua) ? 't-linux' : 't-win');
+}
+</script>
+
+<p style="text-align:center;font:14px Inter,system-ui,sans-serif;color:var(--dim);padding:0 16px 24px">Source of this page and the releases: <a href="https://github.com/mark11gidley-ctrl/nova-code-forge" style="color:var(--hot)">github.com/mark11gidley-ctrl/nova-code-forge</a></p>
+</body>
+</html>
