@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://mark11gidley-ctrl.github.io/nova-code-forge/"><b>🌐 Website &amp; download page</b></a> ·
   <a href="#-download">Download</a> ·
   <a href="#-features">Features</a> ·
   <a href="#-learn-to-code">Learn to code</a> ·
@@ -29,7 +30,7 @@
 
 ## ⬇ Download
 
-Grab the file for your computer from the **[latest release](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/latest)**:
+Grab the file for your computer from the **[download page](https://mark11gidley-ctrl.github.io/nova-code-forge/)** (it picks your system for you) or the **[latest release](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/latest)**:
 
 | System | File | Notes |
 |---|---|---|
