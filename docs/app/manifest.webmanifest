@@ -1,0 +1,23 @@
+{
+  "name": "Nova Code Forge",
+  "short_name": "Nova Forge",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0221",
+  "theme_color": "#0d0221",
+  "description": "Learn to code with 2,100+ lessons, a code editor and a Smart Tutor.",
+  "icons": [
+    {
+      "src": "icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    }
+  ]
+}
