@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Download Nova Code Forge: a desktop code editor with a built-in coding school. Windows, macOS and Linux.">
 <meta property="og:title" content="Nova Code Forge">
-<meta property="og:description" content="A desktop code editor with a built-in coding school: 1,849 lessons, 60 tools, a debugger and plugins.">
+<meta property="og:description" content="A desktop code editor with a built-in coding school: 1,945 lessons, 60 tools, a debugger and plugins.">
 <meta property="og:image" content="https://raw.githubusercontent.com/mark11gidley-ctrl/nova-code-forge/main/docs/banner.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
 <title>Nova Code Forge Download</title>
@@ -33,7 +33,7 @@ h1 span{color:var(--hot)}
 .lead{font-size:18px;color:#d8cdc1;max-width:34em;margin:0 0 24px}
 h2{font:800 clamp(26px,3.2vw,36px)/1.1 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
 .dl{background:#1f1a16;border:1px solid #3a302a;border-radius:14px;padding:16px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .tabs button{min-height:44px;border:1px solid #3a302a;border-radius:9px;background:#272019;color:#d8cdc1;font:600 15px Inter,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:linear-gradient(180deg,#ff7a2e,#ff4d0d);color:#fff;border-color:#ff8c4a}
 .tabs button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
@@ -86,27 +86,31 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
   <div class="wrap">
     <div class="pick">
       <h1>Nova Code <span>Forge</span></h1>
-      <p class="lead">A desktop code editor with a built-in coding school: 1,849 lessons in JavaScript and Python, a debugger, 60 developer tools and 59 guides. Runs on Windows, macOS and Linux, and works offline.</p>
+      <p class="lead">A desktop code editor with a built-in coding school: 1,945 lessons in JavaScript and Python, a debugger, 66 developer tools and 66 guides. Runs on Windows, macOS and Linux, and works offline.</p>
       <div class="dl">
         <div class="tabs" role="tablist" aria-label="Choose your system">
           <button role="tab" id="t-win" aria-selected="true" aria-controls="p-win">Windows</button>
           <button role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac">macOS</button>
           <button role="tab" id="t-linux" aria-selected="false" aria-controls="p-linux">Linux</button>
+          <button role="tab" id="t-web" aria-selected="false" aria-controls="p-web">Browser</button>
         </div>
         <div role="tabpanel" id="p-win" aria-labelledby="t-win">
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-Setup-8.1.0.exe"><b>⬇ NovaCodeForge-Setup-8.1.0.exe<span class="rec">recommended</span></b></a><span class="sz">85.0 MB</span><span class="what">Installer: Start menu, desktop shortcut, uninstaller. No admin rights needed.</span><code>SHA-256 7512dcf4da9bd805ecd4e7ef915c94e3beeb6c21ebaccdc6fbeb39379641e99b</code></div>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-portable.exe"><b>⬇ NovaCodeForge-8.1.0-portable.exe</b></a><span class="sz">84.7 MB</span><span class="what">Portable: runs from any folder or USB stick, nothing installed.</span><code>SHA-256 e57422a75eddc5317aad5d48f2c6a309bb758e5f62803cb0e518fc34cc845d46</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-Setup-9.0.0.exe"><b>⬇ NovaCodeForge-Setup-9.0.0.exe<span class="rec">recommended</span></b></a><span class="sz">85.0 MB</span><span class="what">Installer: Start menu, desktop shortcut, uninstaller. No admin rights needed.</span><code>SHA-256 9e15e7920afc5f286ea196fff103cc6650004ade32513dfa7c2961caa41fe9ef</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-portable.exe"><b>⬇ NovaCodeForge-9.0.0-portable.exe</b></a><span class="sz">84.7 MB</span><span class="what">Portable: runs from any folder or USB stick, nothing installed.</span><code>SHA-256 8a623385d2a84fad29bf34cb554913731956bafcf45fa74e5281c6fc03118510</code></div>
         </div>
         <div role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-mac-arm64.zip"><b>⬇ NovaCodeForge-8.1.0-mac-arm64.zip<span class="rec">M1 and newer</span></b></a><span class="sz">102.2 MB</span><span class="what">Apple Silicon Macs (M1, M2, M3, M4…).</span><code>SHA-256 30d9336cad46bde9dcf6f1dd5958656691cbff3d999b272bf674564b5b1c4868</code></div>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-mac-x64.zip"><b>⬇ NovaCodeForge-8.1.0-mac-x64.zip</b></a><span class="sz">106.9 MB</span><span class="what">Intel Macs.</span><code>SHA-256 ad3628b651cf3a952d141857bf4e10f96783f99bac0074edfccd2c66451debb1</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-mac-arm64.zip"><b>⬇ NovaCodeForge-9.0.0-mac-arm64.zip<span class="rec">M1 and newer</span></b></a><span class="sz">102.2 MB</span><span class="what">Apple Silicon Macs (M1, M2, M3, M4…).</span><code>SHA-256 c6cde59b791a9a00f996ff8da63413df6fd0df8687439eb77eb299c71b0e9f91</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-mac-x64.zip"><b>⬇ NovaCodeForge-9.0.0-mac-x64.zip</b></a><span class="sz">106.9 MB</span><span class="what">Intel Macs.</span><code>SHA-256 81ccfeee2a6ca1c703f4a9fd76392aeaaf503e8bb6bf88b1950743da97a8a0b5</code></div>
         </div>
         <div role="tabpanel" id="p-linux" aria-labelledby="t-linux" hidden>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-x86_64.AppImage"><b>⬇ NovaCodeForge-8.1.0-linux-x86_64.AppImage<span class="rec">any distro</span></b></a><span class="sz">111.9 MB</span><span class="what">One file: make it executable and run it.</span><code>SHA-256 8cbe3d649dc5e6f064765eb9b39721a5e3e99b3d41af05da62ed2b3c90984fc5</code></div>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-amd64.deb"><b>⬇ NovaCodeForge-8.1.0-linux-amd64.deb</b></a><span class="sz">84.8 MB</span><span class="what">Ubuntu, Debian, Mint, Pop!_OS: installs to /opt with a menu entry.</span><code>SHA-256 7f0d1c314c20fe7d8fe86ffe25c95d8fd43166f5d1d59bc71e7048826702a354</code></div>
-          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v8.1.0/NovaCodeForge-8.1.0-linux-x64.tar.gz"><b>⬇ NovaCodeForge-8.1.0-linux-x64.tar.gz</b></a><span class="sz">106.4 MB</span><span class="what">Plain archive for any distro; run ./forge-code.</span><code>SHA-256 a7076abcd6d4ff79105cc99a1388e0f8d861a0173cd701b88089b582bba4940c</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-linux-x86_64.AppImage"><b>⬇ NovaCodeForge-9.0.0-linux-x86_64.AppImage<span class="rec">any distro</span></b></a><span class="sz">111.9 MB</span><span class="what">One file: make it executable and run it.</span><code>SHA-256 f01e08c09beca4d4bc5c9bec48cd2516b418fca0c8ab4d14f0fc1245dcbbe1ec</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-linux-amd64.deb"><b>⬇ NovaCodeForge-9.0.0-linux-amd64.deb</b></a><span class="sz">84.8 MB</span><span class="what">Ubuntu, Debian, Mint, Pop!_OS: installs to /opt with a menu entry.</span><code>SHA-256 94ebe223c2bd7e738681c8d990b95ec7e55bfd7608858e960f9e394824419b36</code></div>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-9.0.0-linux-x64.tar.gz"><b>⬇ NovaCodeForge-9.0.0-linux-x64.tar.gz</b></a><span class="sz">106.4 MB</span><span class="what">Plain archive for any distro; run ./forge-code.</span><code>SHA-256 aaa9e23743c6be0f2ffac1c8c130a6fe3f5b92ea8e5732afb47f5ae5c76e6d99</code></div>
         </div>
-        <div id="note">Click a file to download it from the <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/tag/v8.1.0" style="color:#ffb178">official GitHub release</a>. Check its SHA-256 before running it.</div>
+        <div role="tabpanel" id="p-web" aria-labelledby="t-web" hidden>
+          <div class="file"><a class="get" href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v9.0.0/NovaCodeForge-Chrome-9.0.0.zip"><b>⬇ NovaCodeForge-Chrome-9.0.0.zip<span class="rec">Chrome · Edge</span></b></a><span class="sz">4.3 MB</span><span class="what">Extension: the editor and JavaScript lessons in your browser. Unzip, open chrome://extensions, turn on Developer mode, Load unpacked. Python lessons, debugger, terminal and plugins need the desktop app.</span><code>SHA-256 e8a0b8a9d626296e01c3c89745b3602682178da31f2a2b2d6997abc215531b95</code></div>
+        </div>
+        <div id="note">Click a file to download it from the <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/tag/v9.0.0" style="color:#ffb178">official GitHub release</a>. Check its SHA-256 before running it.</div>
       </div>
     </div>
     <div class="win" aria-label="Nova Code Forge window showing a lesson">
@@ -139,10 +143,10 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 
 <section class="band"><div class="wrap">
   <div class="stats">
-    <div><b>1,849</b><span>lessons and quizzes</span></div>
-    <div><b>152</b><span>learning tracks</span></div>
-    <div><b>60</b><span>developer tools</span></div>
-    <div><b>59</b><span>guides and cheat sheets</span></div>
+    <div><b>1,945</b><span>lessons and quizzes</span></div>
+    <div><b>158</b><span>learning tracks</span></div>
+    <div><b>66</b><span>developer tools</span></div>
+    <div><b>66</b><span>guides and cheat sheets</span></div>
     <div><b>7</b><span>example plugins, and a plugin API</span></div>
     <div><b>3</b><span>systems: Windows, macOS, Linux</span></div>
   </div>
@@ -152,9 +156,9 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
   <h2>Everything you need to write code and learn it</h2>
   <div class="feat">
     <div><h3>The editor</h3><ul><li>The same editor engine as VS Code, with IntelliSense</li><li>Run any file, built-in terminal, split view</li><li>Git: stage, branch, stash, blame, file history</li><li>Prettier, Emmet, snippets, local history</li><li>Themes plus a theme maker, custom shortcuts</li></ul></div>
-    <div><h3>The school</h3><ul><li>Every practice problem in both JavaScript and Python</li><li>9 learning paths from zero to interview-ready</li><li>51 quizzes, including predict-the-output drills</li><li>Timed challenges, XP, streaks, achievements</li><li>Learning games: Binary Blitz, Spot the Big-O</li></ul></div>
+    <div><h3>The school</h3><ul><li>Every practice problem in both JavaScript and Python</li><li>9 learning paths from zero to interview-ready</li><li>55 quizzes, including predict-the-output drills</li><li>Timed challenges, XP, streaks, achievements</li><li>Learning games: Binary Blitz, Spot the Big-O</li></ul></div>
     <div><h3>Help while you learn</h3><ul><li>Debugger for JavaScript and Python</li><li>Hover any keyword for a plain-English explanation</li><li>Error messages explained in plain words</li><li>Sorting visualizer, 17 example programs, glossary</li><li>Cheat sheet for whatever language you are writing</li></ul></div>
-    <div><h3>Build and share</h3><ul><li>Live web playground for HTML, CSS and JavaScript</li><li>Code snapshots: turn code into a shareable image</li><li>HTTP client and SQLite browser</li><li>60 tools: JSON, regex, subnets, time zones, colours…</li></ul></div>
+    <div><h3>Build and share</h3><ul><li>Live web playground for HTML, CSS and JavaScript</li><li>Code snapshots: turn code into a shareable image</li><li>HTTP client and SQLite browser</li><li>66 tools: JSON, regex, subnets, time zones, colours…</li></ul></div>
     <div><h3>Stay organised</h3><ul><li>To-do list and notes for each project</li><li>Coding-time tracker and progress dashboard</li><li>Clipboard history, bookmarks, pinned tabs</li><li>Export and import your progress</li></ul></div>
     <div><h3>Plugins</h3><ul><li>Extend the app like VS Code: commands, shortcuts, panels, tools, autocomplete</li><li>7 example plugins in a one-click gallery</li><li>Full API guide built in; reload without restarting</li></ul></div>
     <div><h3>Private by design</h3><ul><li>Runs offline; lessons check your code locally</li><li>No account, no sign-in, no tracking</li><li>Your files and stats stay on your computer</li></ul></div>
@@ -164,17 +168,18 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Install</h2>
   <div class="steps">
-    <div><h3>Windows</h3><ol><li>Run <b>NovaCodeForge-Setup-8.1.0.exe</b>.</li><li>If SmartScreen appears: More info → Run anyway (the app is not code-signed).</li><li>Choose a folder or keep the default, then Finish.</li><li>Uninstall any time from Settings → Apps.</li></ol></div>
+    <div><h3>Windows</h3><ol><li>Run <b>NovaCodeForge-Setup-9.0.0.exe</b>.</li><li>If SmartScreen appears: More info → Run anyway (the app is not code-signed).</li><li>Choose a folder or keep the default, then Finish.</li><li>Uninstall any time from Settings → Apps.</li></ol></div>
     <div><h3>macOS</h3><ol><li>Unzip and drag <b>Nova Code Forge</b> to Applications.</li><li>The app is not notarised, so the first time right-click it → Open → Open.</li><li>If macOS says it is “damaged”, run <code>xattr -cr "/Applications/Nova Code Forge.app"</code> in Terminal, then open it again.</li></ol></div>
-    <div><h3>Linux</h3><ol><li>AppImage: <code>chmod +x NovaCodeForge-8.1.0-linux-x86_64.AppImage</code>, then run it.</li><li>Debian/Ubuntu: <code>sudo apt install ./NovaCodeForge-8.1.0-linux-amd64.deb</code>, then open Nova Code Forge from the menu.</li><li>If the AppImage won’t start, install FUSE (<code>sudo apt install libfuse2</code>).</li></ol></div>
+    <div><h3>Linux</h3><ol><li>AppImage: <code>chmod +x NovaCodeForge-9.0.0-linux-x86_64.AppImage</code>, then run it.</li><li>Debian/Ubuntu: <code>sudo apt install ./NovaCodeForge-9.0.0-linux-amd64.deb</code>, then open Nova Code Forge from the menu.</li><li>If the AppImage won’t start, install FUSE (<code>sudo apt install libfuse2</code>).</li></ol></div>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap two">
   <div><h2>Version history</h2>
     <dl class="hist">
+      <dt>9.0</dt><dd>Chrome / Edge extension; 1,945 lessons; Today's Plan, Search Everything, Skill Map, Snippet Library; 6 tools, 7 guides</dd>
       <dt>8.1</dt><dd>Plugins: a 🧩 Plugins view, a plugin API (commands, panels, status bar, tools, autocomplete, hovers, storage) and 7 example plugins</dd>
-      <dt>8.0</dt><dd>1,849 lessons; Explain My Code, spaced review of solved lessons, certificates, Bug Spotter game, study planner, TODO highlighting; 10 new tools and 10 new guides</dd>
+      <dt>8.0</dt><dd>1,945 lessons; Explain My Code, spaced review of solved lessons, certificates, Bug Spotter game, study planner, TODO highlighting; 10 new tools and 10 new guides</dd>
       <dt>7.0.1</dt><dd>Renamed from Nova Code Forge to Nova Code Forge; your settings and progress move over automatically</dd>
       <dt>7.0</dt><dd>Windows, macOS and Linux builds with a real installer; 1,715 lessons; web playground, code snapshots, learning games, coding-time tracker, lesson finder, theme maker, 12 new tools, 13 new guides</dd>
       <dt>6.0</dt><dd>1,507 lessons, learning paths, timed challenges, progress dashboard, learning hovers, glossary, sorting visualizer</dd>
@@ -192,7 +197,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
   </div>
 </div></section>
 
-<footer class="band" style="padding-block:20px"><div class="wrap">Nova Code Forge 8.1.0 · built December 2026 · unsigned builds for Windows x64, macOS (Apple Silicon and Intel) and Linux x64</div></footer>
+<footer class="band" style="padding-block:20px"><div class="wrap">Nova Code Forge 9.0.0 · built December 2026 · unsigned builds for Windows x64, macOS (Apple Silicon and Intel) and Linux x64</div></footer>
 
 <script>
 {
