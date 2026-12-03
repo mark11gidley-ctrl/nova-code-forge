@@ -1,0 +1,13 @@
+# Render.com blueprint: New → Blueprint → pick this repo. A persistent disk keeps accounts across deploys.
+services:
+  - type: web
+    name: nova-code-forge-cloud
+    runtime: docker
+    dockerfilePath: ./cloud/Dockerfile
+    dockerContext: ./cloud
+    plan: starter
+    healthCheckPath: /health
+    disk: { name: nova-data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: ALLOW_SIGNUP, value: "true" }

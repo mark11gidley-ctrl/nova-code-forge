@@ -1,0 +1,16 @@
+# Linux without Docker: copy server.mjs to /opt/nova-cloud, create user "nova", save as /etc/systemd/system/nova-cloud.service,
+# then: systemctl enable --now nova-cloud   (and put Caddy/nginx with HTTPS in front)
+[Unit]
+Description=Nova Code Forge Cloud
+After=network.target
+[Service]
+User=nova
+WorkingDirectory=/opt/nova-cloud
+Environment=PORT=8787 HOST=127.0.0.1 DATA=/var/lib/nova-cloud TRUST_PROXY=true
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/nova-cloud
+[Install]
+WantedBy=multi-user.target

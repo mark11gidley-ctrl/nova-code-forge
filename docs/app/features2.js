@@ -333,7 +333,7 @@
       refreshTree();
     }
     if (kind === 'switch') await say(['switch', arg]);
-    if (kind === 'branch') { const name = prompt('New branch name:'); if (name) await say(['switch', '-c', name.trim().replace(/\s+/g, '-')]); }
+    if (kind === 'branch') { const name = await askText('New branch name:'); if (name) await say(['switch', '-c', name.trim().replace(/\s+/g, '-')]); }
     if (kind === 'fetch') await say(['fetch', '--all', '--prune']);
     if (kind === 'stash') { await saveAll(); await say(['stash', 'push', '-u', '-m', 'Nova Code Forge stash ' + new Date().toLocaleString()]); }
     if (kind === 'pop') await say(['stash', 'pop']);
@@ -579,7 +579,7 @@
   add('Open Recent File…', 'Ctrl+E', recentFiles);
   add('Local History: Show File History', 'Ctrl+Alt+H', showHistory);
   add('Trim Trailing Whitespace', '', () => { const m = ed().getModel(); if (!m) return; const keep = CFG.trimTrailingWhitespace; CFG.trimTrailingWhitespace = true; const edits = []; for (let i = 1; i <= m.getLineCount(); i++) { const t = m.getLineContent(i), n = t.replace(/[ \t]+$/, '').length; if (n < t.length) edits.push({ range: new monaco.Range(i, n + 1, i, t.length + 1), text: '' }); } m.pushEditOperations([], edits, () => null); CFG.trimTrailingWhitespace = keep; });
-  add('Change Language Mode…', '', () => { const m = ed().getModel(); if (!m) return; const id = prompt('Language id (e.g. javascript, python, html, markdown, plaintext):', m.getLanguageId()); if (id) monaco.editor.setModelLanguage(m, id.trim()); });
+  add('Change Language Mode…', '', async () => { const m = ed().getModel(); if (!m) return; const id = await askText('Language id (e.g. javascript, python, html, markdown, plaintext):', m.getLanguageId()); if (id) monaco.editor.setModelLanguage(m, id.trim()); });
   add('Change End of Line Sequence (LF/CRLF)', '', () => { const m = ed().getModel(); if (!m) return; const crlf = m.getEOL() === '\r\n'; m.pushEOL(crlf ? 0 : 1); toast('Line endings: ' + (crlf ? 'LF' : 'CRLF')); });
   add('Focus Timer: Start/Stop', 'Ctrl+Alt+P', toggleTimer);
   add('Git: Create Branch…', '', () => gitX('branch'));

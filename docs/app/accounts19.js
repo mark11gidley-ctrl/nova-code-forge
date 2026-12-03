@@ -25,6 +25,17 @@
     L[p.id] = s; ls.setItem(LOCKS, JSON.stringify(L)); return false;
   };
   const newRecovery = async () => { const c = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{4})(?=.)/g, '$1-'); return { code: c, rec: await hashPin(c) }; };
+  /* prompt() is not available in the desktop app, so ask with our own dialog; resolves to the text or null. Labels mentioning PIN / passphrase / code are masked. */
+  window.askText = window.askText || ((label, def = '', opts = {}) => new Promise(res => {
+    const o = document.createElement('div'), secret = opts.secret ?? /PIN|passphrase|recovery code|type it again/i.test(label);
+    o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#000b;display:flex;align-items:center;justify-content:center';
+    o.innerHTML = '<div class="box" role="dialog" aria-modal="true" style="max-width:440px;width:90%;padding:16px"><p class="askL" style="margin-top:0"></p><input class="askI" style="width:100%" autocomplete="off" spellcheck="false"><div class="row" style="padding-top:10px"><button class="primary askOk">OK</button><button class="askNo">Cancel</button></div></div>';
+    const i = o.querySelector('.askI'); o.querySelector('.askL').textContent = label; i.type = secret ? 'password' : 'text'; i.value = def || '';
+    const back = document.activeElement, done = v => { o.remove(); try { back?.focus?.(); } catch {} res(v); };
+    o.querySelector('.askOk').onclick = () => done(i.value); o.querySelector('.askNo').onclick = () => done(null);
+    o.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(i.value); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(null); } else if (e.key === 'Tab') { const f = [...o.querySelectorAll('input,button')]; const k = f.indexOf(document.activeElement); e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } }, true);
+    document.body.append(o); i.focus(); i.select();
+  }));
   let reg = rd(REG, null);
   if (!reg || !reg.profiles?.length) { reg = { profiles: [{ id: 'p1', name: 'Learner', avatar: AVATARS[0], pin: null, created: Date.now(), updated: Date.now() }] }; ls.setItem(REG, JSON.stringify(reg)); ls.setItem(ACT, 'p1'); }
   if (!reg.profiles.some(p => p.id === ls.getItem(ACT))) ls.setItem(ACT, reg.profiles[0].id);
@@ -45,7 +56,7 @@
   }
   async function trySwitch(id) {
     const p = reg.profiles.find(x => x.id === id);
-    if (p.pin) { const pin = prompt(`PIN for ${p.name}:`); if (pin === null) return; if (!(await checkPin(p, pin))) return msg(pinWhy()); sessionStorage.setItem('nf.unlockNext', id); }
+    if (p.pin) { const pin = await askText(`PIN for ${p.name}:`); if (pin === null) return; if (!(await checkPin(p, pin))) return msg(pinWhy()); sessionStorage.setItem('nf.unlockNext', id); }
     switchTo(id);
   }
   function download(name, obj) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
@@ -76,6 +87,7 @@
   }
 
   /* ---------- UI ---------- */
+  const afterPin = () => (window.NovaAfterPin ? window.NovaAfterPin() : panel());
   function panel() {
     const cur = ls.getItem(ACT), c = cloud();
     modal(`<h2 style="margin-top:0">👤 Profiles &amp; sync</h2>
@@ -93,17 +105,17 @@
     const b = e.target.closest('[data-ac]'); if (!b) return; const a = b.dataset.ac, p = reg.profiles.find(x => x.id === b.dataset.id);
     if (a === 'switch') return trySwitch(p.id);
     if (a === 'new') { const name = ($('#acName').value || '').trim() || 'Learner ' + (reg.profiles.length + 1); const np = { id: uid(), name, avatar: $('#acAv').value, pin: null, created: Date.now(), updated: Date.now() }; reg.profiles.push(np); save(); ls.setItem('nf.p.' + np.id, '{}'); return switchTo(np.id); }
-    if (a === 'rename') { const n = prompt('New name:', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 24); save(); panel(); renderLessons(); } return; }
-    if (a === 'pin') { if (p.pin) { const old = prompt('Current PIN (leave the new one empty to clear):'); if (old === null || !(await checkPin(p, old))) return msg(pinWhy()); }
-      const n = prompt('New PIN (4+ characters, empty = no PIN):'); if (n === null) return; if (n && n.length < 4) return msg('PIN must be at least 4 characters.'); p.pin = n ? await hashPin(n) : null; p.rec = null; audit(n ? 'pin-set' : 'pin-cleared', p);
-      if (n) { const r = await newRecovery(); p.rec = r.rec; save(); panel(); return alert(`Recovery code for ${p.name}:
+    if (a === 'rename') { const n = await askText('New name:', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 24); save(); panel(); renderLessons(); } return; }
+    if (a === 'pin') { if (p.pin) { const old = await askText('Current PIN (leave the new one empty to clear):'); if (old === null || !(await checkPin(p, old))) return msg(pinWhy()); }
+      const n = await askText('New PIN (4+ characters, empty = no PIN):'); if (n === null) return; if (n && n.length < 4) return msg('PIN must be at least 4 characters.'); p.pin = n ? await hashPin(n) : null; p.rec = null; audit(n ? 'pin-set' : 'pin-cleared', p);
+      if (n) { const r = await newRecovery(); p.rec = r.rec; save(); afterPin(); return alert(`Recovery code for ${p.name}:
 
 ${r.code}
 
 Write it down. It is the only way to remove a forgotten PIN, and it is shown once.`); }
-      save(); return panel(); }
-    if (a === 'del') { if (!confirm(`Delete profile “${p.name}” and all its progress? This cannot be undone.`)) return; if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('delete', p); reg.profiles = reg.profiles.filter(x => x !== p); ls.removeItem('nf.p.' + p.id); save(); return panel(); }
-    if (a === 'export') { if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('export', p); return download(`nova-profile-${p.name.replace(/\W+/g, '_')}.json`, pack(p)); }
+      save(); return afterPin(); }
+    if (a === 'del') { if (!confirm(`Delete profile “${p.name}” and all its progress? This cannot be undone.`)) return; if (p.pin) { const pin = await askText('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('delete', p); reg.profiles = reg.profiles.filter(x => x !== p); ls.removeItem('nf.p.' + p.id); save(); return panel(); }
+    if (a === 'export') { if (p.pin) { const pin = await askText('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('export', p); return download(`nova-profile-${p.name.replace(/\W+/g, '_')}.json`, pack(p)); }
     if (a === 'import') { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json'; f.onchange = async () => { try { const j = JSON.parse(await f.files[0].text()); if (j.format !== 'nova-profile' || typeof j.data !== 'object') throw new Error('Not a Nova profile file.');
         const np = { id: uid(), name: String(j.name || 'Imported').slice(0, 24), avatar: AVATARS.includes(j.avatar) ? j.avatar : AVATARS[0], pin: null, created: Date.now(), updated: j.updated || Date.now() }; reg.profiles.push(np); save(); ls.setItem('nf.p.' + np.id, JSON.stringify(clean(j.data))); audit('import', np); panel(); msg(`Imported “${np.name}”.`); } catch (err) { msg('Import failed: ' + err.message); } }; return f.click(); }
     if (a === 'push' || a === 'pull') { ls.setItem(CLOUD, JSON.stringify({ url: $('#acUrl').value.trim(), token: $('#acTok').value })); return a === 'push' ? push() : pull(); }
@@ -121,7 +133,7 @@ Write it down. It is the only way to remove a forgotten PIN, and it is shown onc
   document.addEventListener('click', async e => {
     if (e.target.id !== 'acForgot') return; const p = active();
     if (!p.rec) return msg('This PIN has no recovery code (it was set before 19.6). Set a new PIN from another profile’s Account panel, or export and re-import.');
-    const c = prompt('Recovery code:'); if (c === null) return;
+    const c = await askText('Recovery code:'); if (c === null) return;
     if ((await sha(p.rec.salt + ':' + c.trim().toUpperCase())) !== p.rec.hash) { audit('bad-recovery', p); return msg('That code is not right.'); }
     p.pin = null; p.rec = null; save(); audit('pin-recovered', p); sessionStorage.setItem('nf.unlocked', p.id); $('#modal').style.display = 'none'; toast('🔓 PIN removed. Set a new one from 👤 Profiles.', 6000);
   });

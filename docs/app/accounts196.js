@@ -78,9 +78,9 @@
   }
   const download = (name, obj) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   async function askPass(label, confirmIt) {
-    const p = prompt(label); if (!p) return null;
+    const p = await askText(label); if (!p) return null;
     if (p.length < 8) { toast('Use at least 8 characters — a few random words is ideal.', 5000); return null; }
-    if (confirmIt && prompt('Type it again to confirm:') !== p) { toast('The passphrases did not match.', 4000); return null; }
+    if (confirmIt && await askText('Type it again to confirm:') !== p) { toast('The passphrases did not match.', 4000); return null; }
     return p;
   }
   async function exportAll() {
@@ -91,7 +91,7 @@
   function importBackup() {
     const f = document.createElement('input'); f.type = 'file'; f.accept = '.json'; f.onchange = async () => {
       try {
-        const file = JSON.parse(await f.files[0].text()), pass = prompt('Passphrase for this backup:'); if (!pass) return;
+        const file = JSON.parse(await f.files[0].text()), pass = await askText('Passphrase for this backup:'); if (!pass) return;
         const b = await decrypt(file, pass); if (b.format !== 'nova-backup' || !Array.isArray(b.profiles)) throw new Error('Unknown backup contents.');
         const regs = A.profiles(); for (const p of b.profiles.slice(0, 20)) { const np = { id: A.uid(), name: String(p.name || 'Restored').slice(0, 20) + ' (restored)', avatar: A.AVATARS.includes(p.avatar) ? p.avatar : A.AVATARS[0], pin: null, created: p.created || Date.now(), updated: p.updated || Date.now() }; regs.push(np); ls.setItem('nf.p.' + np.id, JSON.stringify(A.clean(p.data))); }
         A.save(); A.audit('restore-backup'); center('backups'); toast(`✅ Restored ${Math.min(b.profiles.length, 20)} profile(s) as new profiles. Switch to them from 👤 Profiles.`, 7000);
@@ -124,8 +124,9 @@
     while (d <= end) { const n = act[day(d)] || 0, a = n ? 0.25 + 0.75 * Math.min(1, n / Math.max(3, max)) : 0.07; cells.push(`<i title="${day(d)}: ${n}" style="background:rgba(0,255,159,${a.toFixed(2)})"></i>`); d.setDate(d.getDate() + 1); }
     return `<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;overflow-x:auto;padding:4px 0" class="hm196">${cells.join('')}</div><style>.hm196 i{width:11px;height:11px;border-radius:2px;display:block}</style>`;
   }
-  const TABS = [['overview', '📊', 'Overview', 'Resumen', '概要'], ['badges', '🏅', 'Badges', 'Insignias', 'バッジ'], ['security', '🔐', 'Security', 'Seguridad', 'セキュリティ'], ['backups', '💾', 'Backups', 'Copias', 'バックアップ'], ['activity', '📜', 'Activity', 'Actividad', 'アクティビティ'], ['compare', '🏆', 'Leaderboard', 'Clasificación', 'ランキング']];
+  const TABS = [['overview', '📊', 'Overview', 'Resumen', '概要'], ['badges', '🏅', 'Badges', 'Insignias', 'バッジ'], ['security', '🔐', 'Security', 'Seguridad', 'セキュリティ'], ['backups', '💾', 'Backups', 'Copias', 'バックアップ'], ['activity', '📜', 'Activity', 'Actividad', 'アクティビティ'], ['compare', '🏆', 'Leaderboard', 'Clasificación', 'ランキング'], ['cloud', '☁', 'Cloud', 'Nube', 'クラウド']];
   function body(tab) {
+    if (tab === 'cloud') return '<p class="muted">…</p>';
     const s = live(), p = A.profiles().find(x => x.id === ls.getItem('nf.active'));
     if (tab === 'overview') {
       const tracks = Object.entries(s.perTrack).sort((a, b) => b[1] - a[1]).slice(0, 8), tot = Object.values(s.mins).reduce((a, b) => a + b, 0), week = Object.entries(s.mins).filter(([k]) => (Date.now() - new Date(k)) < 7 * 864e5).reduce((a, [, v]) => a + v, 0);
@@ -143,7 +144,7 @@
       return `<p class="info">${T('A PIN keeps casual users out of a profile on this device. It is not encryption: for real protection use an encrypted backup and your computer’s own login.', 'Un PIN evita que otras personas entren en un perfil de este dispositivo. No es cifrado: para protección real usa una copia cifrada y el inicio de sesión de tu ordenador.', 'PIN は、この端末で他の人がプロフィールに入るのを防ぐだけです。暗号化ではありません。本格的な保護には暗号化バックアップと PC のログインを使ってください。')}</p>
         <label>${T('Auto-lock after', 'Bloquear automáticamente tras', '自動ロックまでの時間')} <select id="acAuto">${[[0, T('never', 'nunca', 'しない')], [1, '1 min'], [5, '5 min'], [15, '15 min'], [30, '30 min'], [60, '60 min']].map(([v, l]) => `<option value="${v}" ${v === al ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <p class="info">${T('Works for profiles that have a PIN.', 'Funciona con perfiles que tienen PIN.', 'PIN を設定したプロフィールで有効です。')}</p>
-        <h3>${T('Profiles', 'Perfiles', 'プロフィール')}</h3>${A.profiles().map(q => { const l = L[q.id], wait = l && l.u > Date.now() ? Math.ceil((l.u - Date.now()) / 1000) : 0; return `<div class="row"><b>${esc(q.avatar)} ${esc(q.name)}</b> ${q.pin ? '🔒 PIN' : T('no PIN', 'sin PIN', 'PIN なし')} · ${q.rec ? '🔑 ' + T('recovery code set', 'código de recuperación', '回復コードあり') : q.pin ? '⚠ ' + T('no recovery code (set the PIN again)', 'sin código de recuperación (vuelve a poner el PIN)', '回復コードなし (PIN を再設定)') : ''}${wait ? ` · ⏳ ${wait}s` : ''}</div>`; }).join('')}
+        <h3>${T('Profiles', 'Perfiles', 'プロフィール')}</h3>${A.profiles().map(q => { const l = L[q.id], wait = l && l.u > Date.now() ? Math.ceil((l.u - Date.now()) / 1000) : 0; return `<div class="row" style="align-items:center"><b>${esc(q.avatar)} ${esc(q.name)}</b> ${q.pin ? '🔒 PIN' : T('no PIN', 'sin PIN', 'PIN なし')} <button class="primary" data-ac="pin" data-id="${q.id}">${q.pin ? T('Change / remove PIN', 'Cambiar / quitar PIN', 'PIN を変更・解除') : T('Set a PIN', 'Poner un PIN', 'PIN を設定')}</button> · ${q.rec ? '🔑 ' + T('recovery code set', 'código de recuperación', '回復コードあり') : q.pin ? '⚠ ' + T('no recovery code (set the PIN again)', 'sin código de recuperación (vuelve a poner el PIN)', '回復コードなし (PIN を再設定)') : ''}${wait ? ` · ⏳ ${wait}s` : ''}</div>`; }).join('')}
         <div class="row" style="padding-top:8px"><button id="acLockNow">🔒 ${T('Lock now', 'Bloquear ahora', '今すぐロック')}</button></div>
         <p class="info">${T('Five wrong PINs lock a profile for 30 seconds, doubling after each further miss (up to an hour).', 'Cinco PIN incorrectos bloquean el perfil 30 segundos, y se duplica con cada fallo más (hasta una hora).', 'PIN を 5 回間違えると 30 秒ロックされ、以降は間違えるたびに倍になります (最大 1 時間)。')}</p>`;
     }
@@ -168,6 +169,7 @@
   function center(tab = 'overview') {
     $('#modal').style.display = 'flex'; const b = $('#modalBox'); b.className = 'box wide';
     b.innerHTML = `<h2 style="margin-top:0">🏅 ${T('Account Center', 'Centro de cuenta', 'アカウント センター')}</h2><div class="row" id="acTabs" role="tablist" style="flex-wrap:wrap">${TABS.map(([id, ic, en, es, ja]) => `<button role="tab" data-actab="${id}" ${id === tab ? 'class="primary" aria-selected="true"' : ''}>${ic} ${T(en, es, ja)}</button>`).join('')}<button id="acProfilesBtn">👤 ${T('Profiles & sync…', 'Perfiles y sincronización…', 'プロフィールと同期…')}</button></div><div id="acBody">${body(tab)}</div><div class="row" style="padding-top:12px"><button id="acClose">${T('Close', 'Cerrar', '閉じる')}</button></div>`;
+    if (tab === 'cloud') window.NovaCloud?.body().then(h => { const x = $('#acBody'); if (x && $('[data-actab=cloud].primary')) x.innerHTML = h; });
   }
   document.addEventListener('click', async e => {
     const t = e.target; if (!t.closest?.('#modalBox')) return;
@@ -180,6 +182,7 @@
     if (t.id === 'acClearLog') { ls.removeItem('nf.audit'); return center('activity'); }
     if (t.id === 'acLockNow') { const p = A.profiles().find(x => x.id === ls.getItem('nf.active')); if (!p.pin) return toast('Set a PIN first (👤 Profiles).', 4000); sessionStorage.removeItem('nf.unlocked'); A.audit('auto-lock', p); return location.reload(); }
   });
+  window.NovaAfterPin = () => center('security');
   document.addEventListener('change', e => { if (e.target.id === 'acAuto') { ls.setItem('nf.autolock', e.target.value); toast('Auto-lock updated', 2000); } });
 
   /* lesson-list button, commands */
@@ -188,7 +191,7 @@
   document.addEventListener('click', e => { if (e.target.id === 'acCenterBtn') center(); });
   const add = (n, f) => COMMANDS.push([n, '', f]);
   add('Account: Account Center…', () => center()); add('Account: Encrypted Backup…', exportAll); add('Account: Restore from Encrypted Backup…', importBackup);
-  add('Account: My Badges', () => center('badges')); add('Account: Security & Auto-lock', () => center('security')); add('Account: Activity Log', () => center('activity')); add('Account: Leaderboard', () => center('compare'));
+  add('Account: Set or Change PIN…', () => center('security')); add('Account: My Badges', () => center('badges')); add('Account: Security & Auto-lock', () => center('security')); add('Account: Activity Log', () => center('activity')); add('Account: Leaderboard', () => center('compare'));
   const prevReady = window.onForgeReady; window.onForgeReady = () => { prevReady?.(); setTimeout(() => { snap(false); checkBadges(true); }, 4000); };
   window.NovaAccountCenter = { center, statsOf, checkBadges, snap, encrypt, decrypt };
 })();

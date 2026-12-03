@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.6 (first published in 16.0)
+# Security audit — Nova Code Forge 19.7 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,14 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 19.7: Nova Cloud
+
+- Optional and self-hosted: the app talks only to the server address you enter, and only over https (or localhost). Nothing is sent anywhere by default.
+- Server (`cloud/server.mjs`): scrypt password hashes with per-user salts, 256-bit random session tokens stored only as SHA-256 and revocable (sign-out, password change), per-IP and per-name rate limits with temporary lock-out, request size limits, per-account quotas (20 profiles, 8 MB each, 50 MB total), profile ids restricted to `[\w-]`, files written atomically, no cookies (bearer tokens, so no CSRF), 21 automated checks in `cloud/test.mjs`.
+- Optional end-to-end encryption in the app (AES-256-GCM, PBKDF2-SHA-256 250,000 rounds): the passphrase never leaves the device, so the server stores only ciphertext.
+- The session token is kept in the browser’s local storage on your device; sign out to remove it. Run the server behind HTTPS; passwords travel in the request body.
+- 19.6.1 fixed PIN, rename and backup passphrase dialogs that silently failed in the desktop app (Electron has no `prompt()`).
 
 ## 19.6: accounts and backups
 

@@ -1,0 +1,4 @@
+# Replace with your domain (its DNS A record must point at this machine). Caddy gets and renews the certificate itself.
+sync.example.com {
+	reverse_proxy nova-cloud:8787
+}

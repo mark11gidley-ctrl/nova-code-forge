@@ -1,0 +1,18 @@
+# docker compose up -d   (then put HTTPS in front: see Caddyfile)
+services:
+  nova-cloud:
+    build: .
+    restart: unless-stopped
+    environment:
+      ALLOW_SIGNUP: "true"      # set to "false" once your people have signed up
+      MAX_USERS: "200"
+      TRUST_PROXY: "true"
+    volumes: [ "nova-data:/data" ]
+    ports: [ "127.0.0.1:8787:8787" ]
+  caddy:                         # automatic HTTPS; set your domain in Caddyfile
+    image: caddy:2
+    restart: unless-stopped
+    ports: [ "80:80", "443:443" ]
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data" ]
+    depends_on: [ nova-cloud ]
+volumes: { nova-data: {}, caddy-data: {} }
