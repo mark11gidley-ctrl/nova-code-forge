@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.0 (first published in 16.0)
+# Security audit — Nova Code Forge 19.1 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -27,6 +27,10 @@ Nova Code Forge is a code editor, so by design the editor page can read and writ
 - **Web/PWA build:** the service worker caches only same-origin files; no secrets, tokens or analytics are included. The online version runs entirely in the visitor's browser.
 - **Secrets scan:** no keys, tokens or private keys found in source, scaffolds or docs.
 - **New 17.0 code:** the security tools only read text typed or pasted by the user and render results with `textContent`; no network calls.
+
+## Also reviewed (19.1: Lua)
+- **Lua engine:** Fengari 0.1.4 (MIT), a Lua 5.3 virtual machine written in JavaScript, bundled in `app/vendor/`. It runs inside the page (no native code, no processes). Lesson code is run with the `io` library and `os.execute/exit/remove/rename/getenv/tmpname`, `dofile`, `loadfile` and `package.loadlib`, `require` and any `js` bridge removed (verified: `require("js")` fails), and an instruction-count hook aborts runs that take longer than 3 seconds. Fengari has no file or network access in the browser. The engine loads only when a Lua lesson is first checked.
+- **Residual note:** a Lua lesson runs on the editor page's thread, so a very heavy script could briefly slow the page until the time limit stops it; it cannot reach the `window.desktop` bridge except through objects the page passes in (none are passed).
 
 ## Accepted risks (by design)
 - **File and process access.** `fs:*`, `proc:*` and `sql:query` accept any path or command from the editor page. That is what a code editor and terminal are. The protection is that only the editor page can call them (finding 1) and untrusted content is sandboxed.

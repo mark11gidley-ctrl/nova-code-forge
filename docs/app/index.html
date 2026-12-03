@@ -211,8 +211,15 @@
 <script src="lessons19b.js"></script>
 <script src="lessons19c.js"></script>
 <script src="lessons19d.js"></script>
+<script src="lessons19e.js"></script>
+<script src="lessons19f.js"></script>
+<script src="lua19.js"></script>
+<script src="lua-lessons1.js"></script>
+<script src="lua-lessons2.js"></script>
+<script src="lua-course.js"></script>
 <script src="quizzes10.js"></script>
 <script src="quizzes11.js"></script>
+<script src="quizzes12.js"></script>
 <script src="quality16.js"></script>
 <script src="quizshuffle.js"></script>
 <script src="tools.js"></script>
@@ -239,6 +246,8 @@
 <script src="guides11.js"></script>
 <script src="guides12.js"></script>
 <script src="guides13.js"></script>
+<script src="guides14.js"></script>
+<script src="lua-guides.js"></script>
 <script src="plugin-gallery.js"></script>
 <script src="plugin-gallery2.js"></script>
 <script src="learn-data.js"></script>
@@ -345,7 +354,7 @@ function runJS(code, tests = [], onLog = () => {}, ms = 3000) {
     w.postMessage({ code, tests });
   });
 }
-const runLesson = (L, code) => L.lang === 'python'
+const runLesson = (L, code) => L.lang === 'lua' ? window.runLuaLesson(code, L.tests) : L.lang === 'python'
   ? (IS_DESK ? D.runPython(code, L.tests) : Promise.resolve({ error: 'Python lessons run on your PC — use the Nova Code Forge desktop app.' }))
   : runJS(code, L.tests);
 
@@ -797,7 +806,7 @@ async function showDiff(path, st) {
 }
 
 /* ---------------- learn ---------------- */
-const lessonPath = L => 'lesson/' + L.id + (L.lang === 'python' ? '.py' : '.js');
+const lessonPath = L => 'lesson/' + L.id + (L.lang === 'python' ? '.py' : L.lang === 'lua' ? '.lua' : '.js');
 const lessonOf = path => LESSONS.find(l => lessonPath(l) === path);
 function renderLessons() {
   let html = '', track = '';
@@ -806,7 +815,7 @@ function renderLessons() {
       track = L.track; const inTrack = LESSONS.filter(l => l.track === track);
       html += `<div class="track"><span>${esc(track)}</span><span>${inTrack.filter(l => S.done.has(l.id)).length}/${inTrack.length}</span></div>`;
     }
-    html += `<div class="file" tabindex="0" data-lesson="${L.id}"><span>${esc(L.title)}</span><span>${L.lang === 'python' ? '<span class="tag">py</span> ' : ''}${L.guide ? '<span class="tag">guide</span> ' : ''}${S.done.has(L.id) ? '<span class="done">✔</span>' : ''}</span></div>`;
+    html += `<div class="file" tabindex="0" data-lesson="${L.id}"><span>${esc(L.title)}</span><span>${L.lang === 'python' ? '<span class="tag">py</span> ' : L.lang === 'lua' ? '<span class="tag">lua</span> ' : ''}${L.guide ? '<span class="tag">guide</span> ' : ''}${S.done.has(L.id) ? '<span class="done">✔</span>' : ''}</span></div>`;
   }
   html += `<div style="padding:8px 12px">${ROADMAP}</div><div class="row"><button id="lResetAll">Reset all progress</button></div>`;
   $('#lessonList').innerHTML = html;
