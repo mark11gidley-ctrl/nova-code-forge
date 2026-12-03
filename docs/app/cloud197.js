@@ -105,10 +105,13 @@
     el.title = `☁ ${s.user?.username || ''} @ ${s.url} — ${status.msg || (status.kind === 'ok' ? T('in sync', 'sincronizado', '同期済み') : status.kind)}`;
   }
 
+  /* the project site can publish a default server (docs/cloud.json) so it can change without a new release; read only when the Cloud tab opens */
+  let dflt;
+  const defaultServer = async () => { if (dflt !== undefined) return dflt; dflt = ''; try { const r = await fetch('https://mark11gidley-ctrl.github.io/nova-code-forge/cloud.json', { cache: 'no-store' }); const j = await r.json(); if (typeof j.server === 'string' && /^https:\/\//.test(j.server)) dflt = j.server.replace(/\/$/, ''); } catch {} return dflt; };
   /* ---------- the ☁ Cloud tab ---------- */
   const kb = b => (b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
   async function body() {
-    const s = st(), o = opt(), url = esc(s.url || '');
+    const s = st(), o = opt(), url = esc(s.url || (await defaultServer()) || (typeof IS_DESK !== 'undefined' && IS_DESK ? 'http://localhost:8787' : ''));
     if (!s.token) return `<p class="info">${T('Sign in to a Nova Cloud server to keep your profiles in sync across devices. You run the server yourself — see cloud/README.md in the project, or use the local one on this PC.', 'Inicia sesión en un servidor Nova Cloud para mantener tus perfiles sincronizados entre dispositivos. El servidor lo gestionas tú: mira cloud/README.md, o usa el local de este PC.', 'Nova Cloud サーバーにサインインして、複数の端末でプロフィールを同期します。サーバーは自分で運用します (cloud/README.md を参照、またはこの PC のローカル サーバーを使用)。')}</p>
       <div class="row"><input id="clUrl" placeholder="https://sync.example.com" value="${url}" style="width:260px" aria-label="Server address"> <button id="clLocal">${T('Use this PC (localhost:8787)', 'Usar este PC (localhost:8787)', 'この PC を使う (localhost:8787)')}</button></div>
       <div class="row"><input id="clUser" placeholder="${T('username', 'usuario', 'ユーザー名')}" autocomplete="username" style="width:150px"> <input id="clPass" type="password" placeholder="${T('password (10+ characters)', 'contraseña (10+ caracteres)', 'パスワード (10 文字以上)')}" autocomplete="current-password" style="width:190px"></div>

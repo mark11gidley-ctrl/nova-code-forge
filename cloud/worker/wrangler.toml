@@ -1,0 +1,8 @@
+name = "nova-cloud-forge"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+[[kv_namespaces]]
+binding = "NOVA"
+id = "9e0a26c5b9fa4478843da33ee7882b35"   # npx wrangler kv namespace create NOVA   (copy the id it prints)
+[vars]
+ALLOW_SIGNUP = "true"

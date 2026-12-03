@@ -31,7 +31,7 @@
     const settingDefs = [];
     const api2 = {};
     return Object.freeze(Object.assign(api2, {
-      id, dir, version: manifest.version, appVersion: '19.7.0',
+      id, dir, version: manifest.version, appVersion: '19.8.0',
       commands: { register(title, fn, key) {
         const name = `${manifest.name || id}: ${title}`, run = safe(fn, title);
         COMMANDS.push([name, key || '', run]);

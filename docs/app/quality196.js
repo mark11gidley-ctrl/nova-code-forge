@@ -2,7 +2,7 @@
    Error log + diagnostics report, storage manager, study-time tracking, accessible dialogs (focus trap, focus return),
    labels for icon-only buttons, high-contrast mode, reduced-motion support, skip link. */
 (() => {
-  const VERSION = '19.7.0', ls = localStorage, rd = (k, d) => { try { return JSON.parse(ls.getItem(k)) ?? d; } catch { return d; } };
+  const VERSION = '19.8.0', ls = localStorage, rd = (k, d) => { try { return JSON.parse(ls.getItem(k)) ?? d; } catch { return d; } };
   const T = (en, es, ja) => (window.I18N ? I18N.t(en, { es, ja }) : en);
   const day = () => new Date().toLocaleDateString('en-CA');
 

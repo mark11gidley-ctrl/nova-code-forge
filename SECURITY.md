@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.7 (first published in 16.0)
+# Security audit — Nova Code Forge 19.8 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,12 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 19.8: default cloud server and new tools
+
+- The app can fetch a small public file (`cloud.json`) from the project site to pre-fill a default Nova Cloud server. It is fetched only when you open the Cloud tab, contains only a web address, and you can type any other server instead. Nothing is uploaded until you sign in.
+- The default server is a Cloudflare Worker (`cloud/worker/worker.mjs`, the same API as `cloud/server.mjs`): PBKDF2-SHA-256 password hashes with per-user salts, hashed revocable session tokens, rate limits and quotas. Use end-to-end encryption if you do not want the server to be able to read your progress.
+- New plugins request no file, terminal or network permissions. New tools (hash, password generator, regex tester) run on your device with the browser’s built-in crypto.
 
 ## 19.7: Nova Cloud
 
