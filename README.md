@@ -34,14 +34,14 @@ Grab the file for your computer from the **[download page](https://mark11gidley-
 
 | System | File | Notes |
 |---|---|---|
-| 🪟 **Windows 10 / 11** | [`NovaCodeForge-Setup-15.0.0.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-Setup-15.0.0.exe) | **Recommended.** Installer with Start menu entry, desktop shortcut and uninstaller. No admin rights needed. |
-| 🪟 Windows (portable) | [`NovaCodeForge-15.0.0-portable.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-portable.exe) | Runs from any folder or USB stick. |
-| 🍎 **macOS** (Apple Silicon: M1 and newer) | [`NovaCodeForge-15.0.0-mac-arm64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-mac-arm64.zip) | Unzip, drag to Applications. |
-| 🍎 macOS (Intel) | [`NovaCodeForge-15.0.0-mac-x64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-mac-x64.zip) | |
-| 🐧 **Linux** (any distro) | [`NovaCodeForge-15.0.0-linux-x86_64.AppImage`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-linux-x86_64.AppImage) | One file — make it executable and run it. |
-| 🐧 Debian / Ubuntu / Mint | [`NovaCodeForge-15.0.0-linux-amd64.deb`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-linux-amd64.deb) | `sudo apt install ./NovaCodeForge-15.0.0-linux-amd64.deb` |
-| 🐧 Linux archive | [`NovaCodeForge-15.0.0-linux-x64.tar.gz`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-15.0.0-linux-x64.tar.gz) | Extract and run `./nova-code-forge`. |
-| 🌐 **Chrome / Edge extension** | [`NovaCodeForge-Chrome-15.0.0.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v15.0.0/NovaCodeForge-Chrome-15.0.0.zip) | The editor and JavaScript lessons in your browser. See below. |
+| 🪟 **Windows 10 / 11** | [`NovaCodeForge-Setup-16.0.0.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-Setup-16.0.0.exe) | **Recommended.** Installer with Start menu entry, desktop shortcut and uninstaller. No admin rights needed. |
+| 🪟 Windows (portable) | [`NovaCodeForge-16.0.0-portable.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-portable.exe) | Runs from any folder or USB stick. |
+| 🍎 **macOS** (Apple Silicon: M1 and newer) | [`NovaCodeForge-16.0.0-mac-arm64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-mac-arm64.zip) | Unzip, drag to Applications. |
+| 🍎 macOS (Intel) | [`NovaCodeForge-16.0.0-mac-x64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-mac-x64.zip) | |
+| 🐧 **Linux** (any distro) | [`NovaCodeForge-16.0.0-linux-x86_64.AppImage`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-linux-x86_64.AppImage) | One file — make it executable and run it. |
+| 🐧 Debian / Ubuntu / Mint | [`NovaCodeForge-16.0.0-linux-amd64.deb`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-linux-amd64.deb) | `sudo apt install ./NovaCodeForge-16.0.0-linux-amd64.deb` |
+| 🐧 Linux archive | [`NovaCodeForge-16.0.0-linux-x64.tar.gz`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-16.0.0-linux-x64.tar.gz) | Extract and run `./nova-code-forge`. |
+| 🌐 **Chrome / Edge extension** | [`NovaCodeForge-Chrome-16.0.0.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v16.0.0/NovaCodeForge-Chrome-16.0.0.zip) | The editor and JavaScript lessons in your browser. See below. |
 
 🌐 **No install?** Use the **[web version](https://mark11gidley-ctrl.github.io/nova-code-forge/app/index.html)** in any browser (works on phones and tablets too; use your browser's menu → *Install app* to add it to your home screen). It has the lessons, editor, tools and Smart Tutor; Python lessons, the terminal and Git need the desktop app.
 
@@ -64,7 +64,7 @@ To check a download is genuine, compare its SHA-256 with the one GitHub shows ne
 <details>
 <summary><b>🌐 Install the Chrome / Edge extension</b></summary>
 
-1. Unzip `NovaCodeForge-Chrome-15.0.0.zip`.
+1. Unzip `NovaCodeForge-Chrome-16.0.0.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Click the toolbar icon (or press **Alt+Shift+N**) to open Nova Code Forge in a tab. Right-click selected text on any page → **Send selection to Nova Code Forge**.
@@ -215,6 +215,7 @@ On macOS use **Cmd** wherever it says Ctrl. Press **F1** to search every one of 
 
 | Version | Highlights |
 |---|---|
+| **16.0** | 🔒 Quality and security: cheat-proof SQL checks · more tests · better quiz explanations · security audit ([SECURITY.md](SECURITY.md)) · sandboxed, hardened app |
 | **15.0** | ✨ Modern interface · 5 new themes · smooth animations · 6 more tested starters (18) · balanced quiz answers · App Blueprint · UI component gallery · schema designer · design tokens · 3 guides |
 | **14.0** | 🏗️ App building: 12 tested starter apps (Ctrl+Alt+B) · project files · health check · ship checklist · 4 tools · 8 guides · App Building course |
 | **13.0** | 🔎 Go to Lesson (Ctrl+Alt+G) · 📝 lesson notes · 🚩 flags · resume last lesson · 6 algorithm/number tools · 48 practice lessons · 4 quizzes · 4 guides |

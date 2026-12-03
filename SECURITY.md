@@ -1,0 +1,36 @@
+# Security audit — Nova Code Forge 16.0
+
+Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
+
+Nova Code Forge is a code editor, so by design the editor page can read and write files and run programs. The audit therefore focuses on **keeping untrusted content away from that power**.
+
+## What was already good
+- `contextIsolation: true`, `nodeIntegration: false`; the preload exposes a fixed list of functions, not raw `ipcRenderer`.
+- `forge://ws/` (the open folder) and `forge://app/` block `..` path traversal.
+- Previews (HTML, Markdown, playground) run in `sandbox` iframes without `allow-same-origin`, so they cannot reach the editor or `window.desktop`.
+- Every dynamic file name, path and label inserted with `innerHTML` goes through `esc()`.
+- `shell.openExternal` only accepts `http(s)` URLs; navigation away from `forge://app/` is blocked.
+- Deleting uses the Recycle Bin (`trashItem`), not a hard delete. Plugin ids are validated before install. The code has no committed secrets.
+
+## Findings and fixes
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| 1 | Medium | IPC handlers did not check who was calling. Any frame that ever got the bridge could use file and process channels. | **Fixed**: every `ipcMain.handle/on` now rejects senders that are not `forge://app/`. |
+| 2 | Medium | The renderer was not sandboxed (`sandbox` off). | **Fixed**: `sandbox: true`, `webSecurity`, `allowRunningInsecureContent: false`, `webviewTag: false`; webviews cannot be attached. |
+| 3 | Medium | `shell.openPath` would launch any file, including programs and scripts. | **Fixed**: refuses `.exe .bat .cmd .ps1 .vbs .msi .lnk .jar .sh .app .desktop` and similar. |
+| 4 | Low | No permission policy (camera, location, notifications could be requested by previews). | **Fixed**: all denied; only the editor may use the clipboard. |
+| 5 | Low | The Markdown tool tried to sanitise HTML with regular expressions (bypassable with `<img/onerror=…>`), inside the editor page. | **Fixed**: output now renders in a fully sandboxed iframe with scripts disabled. |
+| 6 | Low | No Content-Security-Policy. | **Partly fixed**: `object-src 'none'; base-uri 'self'; frame-ancestors 'none'` on the editor. A strict `script-src` is not possible yet because Monaco and the editor use inline scripts and `eval`; this is a known limit. |
+
+## Accepted risks (by design)
+- **File and process access.** `fs:*`, `proc:*` and `sql:query` accept any path or command from the editor page. That is what a code editor and terminal are. The protection is that only the editor page can call them (finding 1) and untrusted content is sandboxed.
+- **Plugins are fully trusted.** A plugin runs inside the editor with the whole `window.desktop` API. The install dialog warns about this; only install plugins you have read.
+- **HTTP client** can reach localhost and private addresses, because developers need that. Do not paste requests you do not understand.
+- **Integrated terminal** on Windows uses PowerShell with `-ExecutionPolicy Bypass` so student scripts run; it runs only commands the user types.
+
+## Dependencies
+- `npm audit --omit=dev`: **0 vulnerabilities** (the app has no runtime dependencies).
+- `npm audit` including dev tooling reports high advisories in **Electron 33** (end of life) and in build tools (`app-builder-lib`, `electron-updater`, `extract-zip`). The auto-updater is not used, and the build tools run only on the maintainer's machine, but **upgrading Electron to a supported major version is the most valuable remaining fix**. It is a large change (new Chromium, re-test of every platform) and is planned as its own release.
+
+## Reporting
+Found something? Open a GitHub issue (for anything low-risk) or use GitHub's private vulnerability reporting on the repository.

@@ -97,7 +97,7 @@
     { id: 'md2html', name: 'Markdown → HTML', icon: '🔄', desc: 'Convert Markdown to HTML with a live preview.',
       html: `<textarea class="in" rows="8"># Hello\n\nSome **bold** text and a [link](https://example.com).\n\n- one\n- two</textarea><div class="row" style="padding:6px 0"><button data-copy>Copy HTML</button><button data-edit>Open HTML in editor</button></div><div class="pv" style="border:1px solid var(--line);border-radius:6px;padding:10px;max-height:240px;overflow:auto"></div><textarea class="out" rows="6" readonly></textarea>`,
       init(root, api) {
-        const upd = () => { const h = window.marked ? marked.parse($(root, '.in').value) : esc($(root, '.in').value); $(root, '.out').value = h; $(root, '.pv').innerHTML = h.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+=/gi, ' data-x=').replace(/(href|src)\s*=\s*(["']?)\s*javascript:/gi, '$1=$2#'); };
+        const upd = () => { const h = window.marked ? marked.parse($(root, '.in').value) : esc($(root, '.in').value); $(root, '.out').value = h; if (!$(root, '.pv').firstElementChild) $(root, '.pv').innerHTML = '<iframe sandbox style="width:100%;height:260px;border:0;background:#fff" title="Markdown preview"></iframe>'; $(root, '.pv').firstElementChild.srcdoc = '<meta charset="utf-8"><style>body{font:14px/1.5 system-ui;margin:8px;color:#222}</style>' + h; };
         $(root, '.in').oninput = upd; upd();
         $(root, '[data-copy]').onclick = () => api.copy($(root, '.out').value);
         $(root, '[data-edit]').onclick = () => api.openInEditor($(root, '.out').value, 'html');
