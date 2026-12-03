@@ -26,7 +26,8 @@
         + `<p>Examples:</p><pre>${T.slice(0, 3).map(c => esc(c.call + '  →  ' + (lang === 'py' ? toPy(c.expect) : show(c.expect)))).join('\n')}</pre>`;
     };
     const pyParams = o.params.replace(/\b[a-z]+[A-Z]\w*/g, m => m.replace(/[A-Z]/g, c => '_' + c.toLowerCase())).replace(' = ', '=');
-    LESSONS.push({ id: 'jsf-' + o.js, track: 'Foundations Course · JavaScript', title: o.title,
+    const TR = o.track || 'Foundations Course', PRE = o.pre || '';
+    LESSONS.push({ id: PRE + 'jsf-' + o.js, track: TR + ' · JavaScript', title: o.title,
       body: body('js', jsT, o.js, o.params),
       starter: o.starters ? o.starters.js : `function ${o.js}(${o.params}) {
   // your code here
@@ -36,7 +37,7 @@
 ${indent(o.jsSol, '  ')}
 }
 ` });
-    LESSONS.push({ id: 'pyf-' + o.py, lang: 'python', track: 'Foundations Course · Python', title: o.title,
+    LESSONS.push({ id: PRE + 'pyf-' + o.py, lang: 'python', track: TR + ' · Python', title: o.title,
       body: body('py', pyT, o.py, pyParams),
       starter: o.starters ? o.starters.py : `def ${o.py}(${pyParams}):
     pass  # your code here
