@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.5 (first published in 16.0)
+# Security audit — Nova Code Forge 19.6 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,13 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 19.6: accounts and backups
+
+- PINs are salted SHA-256 hashes and still only deter casual access on a shared device; they are not encryption. Five wrong tries now lock a profile (30 s, doubling, max 1 h), a one-time recovery code is stored hashed, and an optional idle auto-lock re-locks the profile. The lock screen ignores Esc and outside clicks.
+- Backups are encrypted in the browser with AES-256-GCM; the key comes from your passphrase through PBKDF2-SHA-256 (250,000 rounds). The passphrase is never stored or sent. Restoring creates new profiles and never overwrites existing ones.
+- The activity log and restore points stay in this device’s local storage. The sync server (optional, self-hosted) now binds to 127.0.0.1 by default.
+- Plugins gained `workspace.list/exists/open`, all behind the declared `files` permission.
 
 ## 19.5: plugins, languages and code-scanning fixes
 

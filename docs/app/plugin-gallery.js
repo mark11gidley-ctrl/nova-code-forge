@@ -140,6 +140,7 @@ window.GUIDES.push({ id: 'plugins', cat: 'Tools', title: 'Writing plugins for No
 <tr><td>forge.ui.toast(msg) / modal(html) / close() / input(label, value)</td><td>talk to the user (input returns a Promise)</td></tr>
 <tr><td>forge.storage.get(key, default) / set(key, value)</td><td>saved settings, private to your plugin</td></tr>
 <tr><td>forge.workspace.root() / readFile(rel) / writeFile(rel, text)</td><td>files in the open folder</td></tr>
+<tr><td>forge.workspace.list() / exists(rel) / open(rel, line?)</td><td>every file in the open folder (needs "files"); open one in the editor</td></tr>
 <tr><td>forge.terminal.run(commandLine)</td><td>run a command in the terminal</td></tr>
 <tr><td>forge.editor.lineCount() / getLine(n) / cursor() / goTo(line) / replaceSelection(t)</td><td>finer control of the open file</td></tr>
 <tr><td>forge.editor.onDidChangeSelection(fn)</td><td>react when the selection changes (fn gets the selected text)</td></tr>

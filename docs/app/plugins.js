@@ -31,7 +31,7 @@
     const settingDefs = [];
     const api2 = {};
     return Object.freeze(Object.assign(api2, {
-      id, dir, version: manifest.version, appVersion: '19.5.0',
+      id, dir, version: manifest.version, appVersion: '19.6.0',
       commands: { register(title, fn, key) {
         const name = `${manifest.name || id}: ${title}`, run = safe(fn, title);
         COMMANDS.push([name, key || '', run]);
@@ -104,6 +104,10 @@
       workspace: {
         root: () => S.rootPath || null,
         readFile: rel => { need('files'); return D.read(absIn(rel)); },
+        /* relative paths of all files in the open folder (up to 5000; node_modules, .git etc. are skipped by the app) */
+        list: async () => { need('files'); if (!S.rootPath) throw new Error('No folder is open'); const norm = x => x.replace(/\\/g, '/'), root = norm(S.rootPath).replace(/\/$/, ''); return (await D.list(S.rootPath)).filter(e => !e.dir).map(e => norm(e.path).slice(root.length + 1)).slice(0, 5000); },
+        open: async (rel, line) => { need('files'); await window.openFile(absIn(rel), line); },
+        exists: async rel => { need('files'); try { await D.read(absIn(rel)); return true; } catch { return false; } },
         writeFile: async (rel, text) => { need('files'); await D.write(absIn(rel), String(text)); },
       },
       terminal: { run: line => { need('terminal'); return termRun({ line: String(line) }); } },

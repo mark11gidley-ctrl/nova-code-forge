@@ -2,7 +2,7 @@
    Local learner profiles (own progress, XP, streaks, lesson code) + optional sync to a server YOU run (scripts/sync-server.mjs).
    Profile data = the learning keys in localStorage; switching saves the live keys into the old profile's blob, loads the new one and reloads. */
 (() => {
-  const REG = 'nf.profiles', ACT = 'nf.active', CLOUD = 'nf.cloud';
+  const REG = 'nf.profiles', ACT = 'nf.active', CLOUD = 'nf.cloud', LOCKS = 'nf.lockout', AUD = 'nf.audit', AUTOLOCK = 'nf.autolock';
   const LEARN = /^fc\.(done|lastLesson|reviews|activity|codetime|times|attempts|achievements|lesson\.|lnotes|lhard|certs|cards|typingBest|gameBest|stars|openTracks|lvFilter|solveLog|exam|weekGoal|journal|myLevel)/;
   const AVATARS = ['🧑‍💻', '🦊', '🐼', '🦉', '🐉', '🤖', '🧙', '🥷', '🚀', '🌙'];
   const ls = localStorage, rd = (k, d) => { try { return JSON.parse(ls.getItem(k)) ?? d; } catch { return d; } };
@@ -12,7 +12,19 @@
   const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
   const hashPin = async pin => { const salt = uid(); return { salt, hash: await sha(salt + ':' + pin) }; };
-  const checkPin = async (p, pin) => !p.pin || (await sha(p.pin.salt + ':' + pin)) === p.pin.hash;
+  const audit = (ev, p) => { try { const a = rd(AUD, []); a.push({ t: Date.now(), ev, p: p?.name || '' }); ls.setItem(AUD, JSON.stringify(a.slice(-200))); } catch {} };
+  let why = ''; const pinWhy = () => why || 'Wrong PIN.';
+  /* 19.6: five wrong PINs lock that profile for 30 s, doubling each further miss (max 1 h) */
+  const checkPin = async (p, pin) => {
+    why = ''; if (!p.pin) return true;
+    const L = rd(LOCKS, {}), s = L[p.id] || { f: 0, u: 0 };
+    if (s.u > Date.now()) { why = `Too many wrong PINs. Try again in ${Math.ceil((s.u - Date.now()) / 1000)} s.`; return false; }
+    if ((await sha(p.pin.salt + ':' + pin)) === p.pin.hash) { delete L[p.id]; ls.setItem(LOCKS, JSON.stringify(L)); audit('unlock', p); return true; }
+    s.f++; audit('wrong-pin', p);
+    if (s.f >= 5) { s.u = Date.now() + Math.min(3600, 30 * 2 ** (s.f - 5)) * 1000; why = `Too many wrong PINs. Locked for ${Math.round((s.u - Date.now()) / 1000)} s.`; }
+    L[p.id] = s; ls.setItem(LOCKS, JSON.stringify(L)); return false;
+  };
+  const newRecovery = async () => { const c = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{4})(?=.)/g, '$1-'); return { code: c, rec: await hashPin(c) }; };
   let reg = rd(REG, null);
   if (!reg || !reg.profiles?.length) { reg = { profiles: [{ id: 'p1', name: 'Learner', avatar: AVATARS[0], pin: null, created: Date.now(), updated: Date.now() }] }; ls.setItem(REG, JSON.stringify(reg)); ls.setItem(ACT, 'p1'); }
   if (!reg.profiles.some(p => p.id === ls.getItem(ACT))) ls.setItem(ACT, reg.profiles[0].id);
@@ -29,11 +41,11 @@
     ls.setItem('nf.p.' + cur, JSON.stringify(snapshot()));
     learnKeys().forEach(k => ls.removeItem(k));
     for (const [k, v] of Object.entries(clean(bag(id)))) ls.setItem(k, v);
-    ls.setItem(ACT, id); sessionStorage.removeItem('nf.unlocked'); location.reload();
+    audit('switch', reg.profiles.find(x => x.id === id)); ls.setItem(ACT, id); sessionStorage.removeItem('nf.unlocked'); location.reload();
   }
   async function trySwitch(id) {
     const p = reg.profiles.find(x => x.id === id);
-    if (p.pin) { const pin = prompt(`PIN for ${p.name}:`); if (pin === null) return; if (!(await checkPin(p, pin))) return msg('Wrong PIN.'); sessionStorage.setItem('nf.unlockNext', id); }
+    if (p.pin) { const pin = prompt(`PIN for ${p.name}:`); if (pin === null) return; if (!(await checkPin(p, pin))) return msg(pinWhy()); sessionStorage.setItem('nf.unlockNext', id); }
     switchTo(id);
   }
   function download(name, obj) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
@@ -82,12 +94,18 @@
     if (a === 'switch') return trySwitch(p.id);
     if (a === 'new') { const name = ($('#acName').value || '').trim() || 'Learner ' + (reg.profiles.length + 1); const np = { id: uid(), name, avatar: $('#acAv').value, pin: null, created: Date.now(), updated: Date.now() }; reg.profiles.push(np); save(); ls.setItem('nf.p.' + np.id, '{}'); return switchTo(np.id); }
     if (a === 'rename') { const n = prompt('New name:', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 24); save(); panel(); renderLessons(); } return; }
-    if (a === 'pin') { if (p.pin) { const old = prompt('Current PIN (leave the new one empty to clear):'); if (old === null || !(await checkPin(p, old))) return msg('Wrong PIN.'); }
-      const n = prompt('New PIN (4+ characters, empty = no PIN):'); if (n === null) return; if (n && n.length < 4) return msg('PIN must be at least 4 characters.'); p.pin = n ? await hashPin(n) : null; save(); return panel(); }
-    if (a === 'del') { if (!confirm(`Delete profile “${p.name}” and all its progress? This cannot be undone.`)) return; if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg('Wrong PIN.'); } reg.profiles = reg.profiles.filter(x => x !== p); ls.removeItem('nf.p.' + p.id); save(); return panel(); }
-    if (a === 'export') { if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg('Wrong PIN.'); } return download(`nova-profile-${p.name.replace(/\W+/g, '_')}.json`, pack(p)); }
+    if (a === 'pin') { if (p.pin) { const old = prompt('Current PIN (leave the new one empty to clear):'); if (old === null || !(await checkPin(p, old))) return msg(pinWhy()); }
+      const n = prompt('New PIN (4+ characters, empty = no PIN):'); if (n === null) return; if (n && n.length < 4) return msg('PIN must be at least 4 characters.'); p.pin = n ? await hashPin(n) : null; p.rec = null; audit(n ? 'pin-set' : 'pin-cleared', p);
+      if (n) { const r = await newRecovery(); p.rec = r.rec; save(); panel(); return alert(`Recovery code for ${p.name}:
+
+${r.code}
+
+Write it down. It is the only way to remove a forgotten PIN, and it is shown once.`); }
+      save(); return panel(); }
+    if (a === 'del') { if (!confirm(`Delete profile “${p.name}” and all its progress? This cannot be undone.`)) return; if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('delete', p); reg.profiles = reg.profiles.filter(x => x !== p); ls.removeItem('nf.p.' + p.id); save(); return panel(); }
+    if (a === 'export') { if (p.pin) { const pin = prompt('PIN:'); if (pin === null || !(await checkPin(p, pin))) return msg(pinWhy()); } audit('export', p); return download(`nova-profile-${p.name.replace(/\W+/g, '_')}.json`, pack(p)); }
     if (a === 'import') { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json'; f.onchange = async () => { try { const j = JSON.parse(await f.files[0].text()); if (j.format !== 'nova-profile' || typeof j.data !== 'object') throw new Error('Not a Nova profile file.');
-        const np = { id: uid(), name: String(j.name || 'Imported').slice(0, 24), avatar: AVATARS.includes(j.avatar) ? j.avatar : AVATARS[0], pin: null, created: Date.now(), updated: j.updated || Date.now() }; reg.profiles.push(np); save(); ls.setItem('nf.p.' + np.id, JSON.stringify(clean(j.data))); panel(); msg(`Imported “${np.name}”.`); } catch (err) { msg('Import failed: ' + err.message); } }; return f.click(); }
+        const np = { id: uid(), name: String(j.name || 'Imported').slice(0, 24), avatar: AVATARS.includes(j.avatar) ? j.avatar : AVATARS[0], pin: null, created: Date.now(), updated: j.updated || Date.now() }; reg.profiles.push(np); save(); ls.setItem('nf.p.' + np.id, JSON.stringify(clean(j.data))); audit('import', np); panel(); msg(`Imported “${np.name}”.`); } catch (err) { msg('Import failed: ' + err.message); } }; return f.click(); }
     if (a === 'push' || a === 'pull') { ls.setItem(CLOUD, JSON.stringify({ url: $('#acUrl').value.trim(), token: $('#acTok').value })); return a === 'push' ? push() : pull(); }
   });
 
@@ -96,15 +114,28 @@
     const p = active(); if (!p?.pin) return;
     if (sessionStorage.getItem('nf.unlockNext') === p.id) { sessionStorage.removeItem('nf.unlockNext'); sessionStorage.setItem('nf.unlocked', p.id); }
     if (sessionStorage.getItem('nf.unlocked') === p.id) return;
-    modal(`<h2 style="margin-top:0">🔒 ${escA(p.avatar)} ${escA(p.name)}</h2><p class="info">Enter the PIN for this profile.</p><div class="row"><input id="acLockPin" type="password" placeholder="PIN" autofocus> <button class="primary" id="acUnlock">Unlock</button></div><div id="acMsg" class="info"></div>`);
+    modal(`<h2 style="margin-top:0">🔒 ${escA(p.avatar)} ${escA(p.name)}</h2><p class="info">Enter the PIN for this profile.</p><div class="row"><input id="acLockPin" type="password" placeholder="PIN" autofocus> <button class="primary" id="acUnlock">Unlock</button> <button id="acForgot">Forgot PIN?</button></div><div id="acMsg" class="info"></div>`);
     $('#modalBox .row:last-child')?.remove();
   };
-  document.addEventListener('click', async e => { if (e.target.id !== 'acUnlock') return; const p = active(); if (await checkPin(p, $('#acLockPin').value)) { sessionStorage.setItem('nf.unlocked', p.id); $('#modal').style.display = 'none'; } else msg('Wrong PIN.'); });
+  document.addEventListener('click', async e => { if (e.target.id !== 'acUnlock') return; const p = active(); if (await checkPin(p, $('#acLockPin').value)) { sessionStorage.setItem('nf.unlocked', p.id); $('#modal').style.display = 'none'; } else msg(pinWhy()); });
+  document.addEventListener('click', async e => {
+    if (e.target.id !== 'acForgot') return; const p = active();
+    if (!p.rec) return msg('This PIN has no recovery code (it was set before 19.6). Set a new PIN from another profile’s Account panel, or export and re-import.');
+    const c = prompt('Recovery code:'); if (c === null) return;
+    if ((await sha(p.rec.salt + ':' + c.trim().toUpperCase())) !== p.rec.hash) { audit('bad-recovery', p); return msg('That code is not right.'); }
+    p.pin = null; p.rec = null; save(); audit('pin-recovered', p); sessionStorage.setItem('nf.unlocked', p.id); $('#modal').style.display = 'none'; toast('🔓 PIN removed. Set a new one from 👤 Profiles.', 6000);
+  });
+  /* the lock screen cannot be dismissed with Esc or a click outside */
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#acLockPin') && $('#modal').style.display !== 'none') { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('click', e => { if (e.target.id === 'modal' && $('#acLockPin')) e.stopImmediatePropagation(); }, true);
+  /* auto-lock after N idle minutes (Account Center → Security) */
+  let idleAt = Date.now(); ['keydown', 'pointerdown', 'mousemove'].forEach(ev => addEventListener(ev, () => { idleAt = Date.now(); }, { passive: true }));
+  setInterval(() => { const m = +ls.getItem(AUTOLOCK) || 0, p = active(); if (m && p?.pin && Date.now() - idleAt > m * 60000 && sessionStorage.getItem('nf.unlocked') === p.id) { sessionStorage.removeItem('nf.unlocked'); audit('auto-lock', p); lockNow(); } }, 15000);
   document.addEventListener('keydown', e => { if (e.target.id === 'acLockPin' && e.key === 'Enter') $('#acUnlock').click(); });
   const prevRender = window.renderLessons;
   window.renderLessons = () => { prevRender(); const p = active(); $('#lessonList')?.insertAdjacentHTML('afterbegin', `<div class="row"><button id="acctBtn" title="Profiles &amp; sync">${escA(p.avatar)} ${escA(p.name)} ▾</button></div>`); };
   const add = (n, f) => COMMANDS.push([n, '', f]);
   add('Account: Profiles & Sync…', panel); add('Account: Push Progress to My Server', push); add('Account: Pull Progress from My Server', pull);
   const prevReady = window.onForgeReady; window.onForgeReady = () => { prevReady?.(); lockNow(); };
-  window.NovaAccounts = { active, panel, push, pull };
+  window.NovaAccounts = { active, panel, push, pull, audit, profiles: () => reg.profiles, bag, dataOf, clean, learnKeys, snapshot, save, AVATARS, sha, hashPin, checkPin, pinWhy, newRecovery, switchTo, trySwitch, uid, LEARN };
 })();
