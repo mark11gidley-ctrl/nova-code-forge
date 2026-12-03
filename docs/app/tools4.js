@@ -1,5 +1,6 @@
 // More developer tools (Nova Code Forge 8.0). Same shape as tools.js.
 (() => {
+  const stripAll = (s, re) => { let p; do { p = s; s = s.replace(re, ''); } while (s !== p); return s; }; // repeat until stable
   const $ = (root, s) => root.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const live = (root, fn) => { const upd = () => { try { fn(); } catch (e) { const o = root.querySelector('.out1'); if (o) o.textContent = '✖ ' + e.message; } }; root.querySelectorAll('input,select,textarea').forEach(i => (i.oninput = upd)); upd(); };
@@ -67,7 +68,7 @@
         let min = '';
         live(root, () => {
           const src = $(root, '.in').value;
-          min = src.replace(/<!--[\s\S]*?-->/g, '').replace(/<metadata[\s\S]*?<\/metadata>/gi, '').replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
+          min = stripAll(stripAll(src, /<!--[\s\S]*?-->/g), /<metadata[\s\S]*?<\/metadata>/gi).replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim();
           const img = new Image(); img.style.cssText = 'width:100%;height:100%'; img.alt = 'SVG preview'; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
           $(root, '.pv').replaceChildren(img);
           $(root, '.out1').textContent = `${src.length} → ${min.length} characters (${Math.round(100 - 100 * min.length / Math.max(1, src.length))}% smaller)\n\n${min}`;

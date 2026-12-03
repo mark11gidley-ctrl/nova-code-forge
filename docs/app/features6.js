@@ -114,7 +114,7 @@
       if (r >= rounds) {
         const best = store.get('fc.gameBest', {}), secs = Math.round((Date.now() - t0) / 1000), prev = best[kind];
         if (!prev || score > prev.score || (score === prev.score && secs < prev.secs)) { best[kind] = { score, secs }; store.set('fc.gameBest', best); }
-        return modal(`<h2 style="margin-top:0">🏁 ${score}/${rounds} in ${secs}s</h2><p>${score === rounds ? 'Perfect! 🎉' : score >= rounds * 0.7 ? 'Nice work.' : 'Keep practising — it gets fast quickly.'}</p><p class="info">Best: ${best[kind].score}/${rounds} in ${best[kind].secs}s</p><div class="row"><button class="primary" data-game="${kind}">Play again</button></div>`);
+        return modal(`<h2 style="margin-top:0">🏁 ${score}/${rounds} in ${secs}s</h2><p>${score === rounds ? 'Perfect! 🎉' : score >= rounds * 0.7 ? 'Nice work.' : 'Keep practising — it gets fast quickly.'}</p><p class="info">Best: ${best[kind].score}/${rounds} in ${best[kind].secs}s</p><div class="row"><button class="primary" data-game="${esc(kind)}">Play again</button></div>`);
       }
       r++;
       let q, ans, opts;

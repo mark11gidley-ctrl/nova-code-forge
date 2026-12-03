@@ -30,7 +30,7 @@
     return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
   };
   const LOREM = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum'.split(' ');
-  const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+  const rand = n => { const lim = 4294967296 - (4294967296 % n); let x; do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while (x >= lim); return x % n; }; // rejection sampling: no modulo bias
 
   window.FORGE_TOOLS = [
     { id: 'json', name: 'JSON formatter', icon: '🧾', desc: 'Validate, pretty-print, minify or sort JSON keys.',
@@ -247,7 +247,7 @@
         root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
           const [head = [], ...rows] = parse($(root, '.in').value);
           $(root, '.out').value = b.dataset.a === 'json' ? JSON.stringify(rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']))), null, 2)
-            : ['| ' + head.join(' | ') + ' |', '| ' + head.map(() => '---').join(' | ') + ' |', ...rows.map(r => '| ' + head.map((_, i) => (r[i] ?? '').replace(/\|/g, '\\|')).join(' | ') + ' |')].join('\n');
+            : ['| ' + head.join(' | ') + ' |', '| ' + head.map(() => '---').join(' | ') + ' |', ...rows.map(r => '| ' + head.map((_, i) => (r[i] ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')).join(' | ') + ' |')].join('\n');
         });
       } },
     { id: 'unicode', name: 'Character inspector', icon: '🔍', desc: 'See each character’s Unicode code point, UTF-8 bytes and escape sequences — great for invisible/odd characters.',

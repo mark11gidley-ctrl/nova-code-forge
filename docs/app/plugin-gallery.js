@@ -141,8 +141,22 @@ window.GUIDES.push({ id: 'plugins', cat: 'Tools', title: 'Writing plugins for No
 <tr><td>forge.storage.get(key, default) / set(key, value)</td><td>saved settings, private to your plugin</td></tr>
 <tr><td>forge.workspace.root() / readFile(rel) / writeFile(rel, text)</td><td>files in the open folder</td></tr>
 <tr><td>forge.terminal.run(commandLine)</td><td>run a command in the terminal</td></tr>
+<tr><td>forge.editor.lineCount() / getLine(n) / cursor() / goTo(line) / replaceSelection(t)</td><td>finer control of the open file</td></tr>
+<tr><td>forge.editor.onDidChangeSelection(fn)</td><td>react when the selection changes (fn gets the selected text)</td></tr>
+<tr><td>forge.menus.editorContext(title, fn)</td><td>add an item to the editor’s right-click menu (fn gets the selected text)</td></tr>
+<tr><td>forge.snippets.register(lang, [{ prefix, body, description }])</td><td>snippet completions with $1 and \${1:name} placeholders</td></tr>
+<tr><td>forge.settings.register([{ key, label, type, default, options }]) / get(key) / set(key, v)</td><td>a ⚙ Settings form on your plugin card (type: bool, number, text or select)</td></tr>
+<tr><td>forge.timer.every(ms, fn) / after(ms, fn)</td><td>timers that stop automatically when the plugin is disabled or reloaded</td></tr>
+<tr><td>forge.lessons.solved() / total() / today() / goal() / current() / onDidSolve(fn)</td><td>read learning progress and react to solved lessons</td></tr>
+<tr><td>forge.i18n.lang() / t(text, { es, ja }) / onChange(fn)</td><td>speak the user’s language (en, es or ja)</td></tr>
+<tr><td>forge.theme.get() / list() / set(name)</td><td>read or switch the colour theme</td></tr>
+<tr><td>forge.clipboard.readText() / writeText(t)</td><td>needs the "clipboard" permission</td></tr>
+<tr><td>forge.http.fetch(url, { method, headers, body })</td><td>needs the "network" permission; https only (or http://localhost); returns { ok, status, text(), json() }</td></tr>
 <tr><td>forge.monaco</td><td>the full Monaco editor API, for anything else</td></tr>
 <tr><td>forge.onDeactivate(fn)</td><td>clean up timers etc. when disabled or reloaded</td></tr></table>
+<h3>Permissions</h3>
+<p>Add <code>"permissions": ["files", "terminal", "network", "clipboard"]</code> to plugin.json (use only what you need; <code>[]</code> means none). Then the plugin can use only those APIs, and its card in the gallery shows badges so people know what it does. A plugin without a <code>permissions</code> list keeps full access, as before, and is marked “Full access”.</p>
+<p>Optional gallery fields: <code>"category"</code> (Productivity, Writing, Learning, Developer, Security, Data, Web, Fun, Appearance), <code>"keywords"</code> and <code>"l10n": { "es": { "name", "description" }, "ja": { … } }</code> for translated names.</p>
 <h3>Example</h3>
 <pre><code>forge.commands.register("Insert today’s date", () =&gt; {
   forge.editor.insert(new Date().toISOString().slice(0, 10));

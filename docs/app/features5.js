@@ -154,8 +154,8 @@
     modal(`<h2 style="margin-top:0">📊 Your progress</h2>
       <div class="dash-grid"><div><b>${doneAll.length}</b>of ${LESSONS.length} lessons</div><div><b>${Math.round(100 * doneAll.length / LESSONS.length)}%</b>complete</div><div><b>${js}</b>JavaScript solved</div><div><b>${py}</b>Python solved</div><div><b>${days}</b>active days</div><div><b>${best}</b>best day</div><div><b>${act[today()] || 0}/${+CFG.dailyGoal || 3}</b>today’s goal</div><div><b>${stars().size}</b>starred</div></div>
       <h3>Activity (last ${weeks} weeks)</h3><div class="heat">${cells.join('')}</div>
-      <div class="row" style="padding-top:12px"><div style="flex:1;min-width:240px"><h3>😤 Toughest unsolved</h3>${hard.map(([id, n]) => `<div class="card" data-golesson="${id}"><b>${esc(title(id))}</b><small>${n} failed check${n === 1 ? '' : 's'}</small></div>`).join('') || '<p class="muted">No failed attempts recorded yet.</p>'}</div>
-      <div style="flex:1;min-width:240px"><h3>⏱️ Fastest challenges</h3>${times.map(([id, s]) => `<div class="card" data-golesson="${id}"><b>${esc(title(id))}</b><small>${fmtTime(s)}</small></div>`).join('') || '<p class="muted">Try F1 → Timed Challenge.</p>'}</div></div>
+      <div class="row" style="padding-top:12px"><div style="flex:1;min-width:240px"><h3>😤 Toughest unsolved</h3>${hard.map(([id, n]) => `<div class="card" data-golesson="${esc(id)}"><b>${esc(title(id))}</b><small>${n} failed check${n === 1 ? '' : 's'}</small></div>`).join('') || '<p class="muted">No failed attempts recorded yet.</p>'}</div>
+      <div style="flex:1;min-width:240px"><h3>⏱️ Fastest challenges</h3>${times.map(([id, s]) => `<div class="card" data-golesson="${esc(id)}"><b>${esc(title(id))}</b><small>${fmtTime(s)}</small></div>`).join('') || '<p class="muted">Try F1 → Timed Challenge.</p>'}</div></div>
       <h3>Tracks</h3>${tracks.map(([t, n, tot]) => `<div class="trk"><span>${esc(t)}</span><div class="pbar"><i style="width:${(100 * n / tot).toFixed(1)}%"></i></div><span class="info">${n}/${tot}</span></div>`).join('')}
       <p class="info">${coded.length} coding lessons · ${LESSONS.length - coded.length} guides & quizzes</p>`, true);
   }

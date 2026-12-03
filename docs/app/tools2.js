@@ -13,7 +13,8 @@
   const live = (root, fn) => { const upd = () => { try { fn(); } catch (e) { const o = root.querySelector('.out1'); if (o) o.textContent = '✖ ' + e.message; } }; root.querySelectorAll('input,select,textarea').forEach(i => (i.oninput = upd)); upd(); };
   const hex2rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   const lum = h => { const [r, g, b] = hex2rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  const pick = a => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
+  const rint = n => { const lim = 4294967296 - (4294967296 % n); let x; do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while (x >= lim); return x % n; };
+  const pick = a => a[rint(a.length)];
   const STATUS = { 100: 'Continue', 101: 'Switching Protocols', 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 206: 'Partial Content', 301: 'Moved Permanently', 302: 'Found (temporary redirect)', 304: 'Not Modified (use your cached copy)', 307: 'Temporary Redirect (keep method)', 308: 'Permanent Redirect (keep method)', 400: 'Bad Request — the request is malformed', 401: 'Unauthorized — you are not logged in / no valid credentials', 403: 'Forbidden — logged in but not allowed', 404: 'Not Found', 405: 'Method Not Allowed', 408: 'Request Timeout', 409: 'Conflict — clashes with the current state', 410: 'Gone', 413: 'Payload Too Large', 415: 'Unsupported Media Type', 418: 'I’m a teapot (an April-fools RFC)', 422: 'Unprocessable Content — validation failed', 429: 'Too Many Requests — rate limited; slow down', 500: 'Internal Server Error — a bug on the server', 501: 'Not Implemented', 502: 'Bad Gateway — an upstream server failed', 503: 'Service Unavailable — overloaded or down for maintenance', 504: 'Gateway Timeout — an upstream server was too slow' };
   const REGEXES = [
     ['Email (simple)', '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'], ['URL (http/https)', 'https?:\\/\\/[^\\s/$.?#].[^\\s]*'], ['Whole number', '^-?\\d+$'], ['Decimal number', '^-?\\d+(\\.\\d+)?$'],
@@ -137,7 +138,7 @@
       html: `<div class="row"><label>Rows <input class="n" type="number" value="10" style="width:70px"></label><button class="primary" data-g="json">JSON</button><button data-g="csv">CSV</button><button data-g="sql">SQL</button><button data-copy>Copy</button><button data-edit>Open in editor</button></div><textarea class="out" rows="14" readonly></textarea>`,
       init(root, api) {
         let ext = 'json';
-        const gen = n => Array.from({ length: Math.min(1000, Math.max(1, n)) }, (_, i) => { const f = pick(FIRST), l = pick(LAST); return { id: i + 1, name: `${f} ${l}`, email: `${f}.${l}${i + 1}@example.com`.toLowerCase(), age: 18 + (crypto.getRandomValues(new Uint8Array(1))[0] % 60), city: pick(CITIES), active: crypto.getRandomValues(new Uint8Array(1))[0] > 80 }; });
+        const gen = n => Array.from({ length: Math.min(1000, Math.max(1, n)) }, (_, i) => { const f = pick(FIRST), l = pick(LAST); return { id: i + 1, name: `${f} ${l}`, email: `${f}.${l}${i + 1}@example.com`.toLowerCase(), age: 18 + rint(60), city: pick(CITIES), active: rint(100) < 68 }; });
         root.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => {
           const rows = gen(+$(root, '.n').value || 10), keys = Object.keys(rows[0]); ext = b.dataset.g;
           $(root, '.out').value = ext === 'json' ? JSON.stringify(rows, null, 2) : ext === 'csv' ? [keys.join(','), ...rows.map(r => keys.map(k => r[k]).join(','))].join('\n')

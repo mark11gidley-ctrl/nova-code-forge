@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.4 (first published in 16.0)
+# Security audit — Nova Code Forge 19.5 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,12 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 19.5: plugins, languages and code-scanning fixes
+
+- Every CodeQL and AI-scan finding on the web app was fixed: user-controlled text is escaped before it reaches the page (about 20 places) and tool string handling was tightened. The vendored `marked.umd.js` alerts are third-party code.
+- Plugins can now declare `permissions` (files, terminal, network, clipboard) and the API enforces them. `forge.http.fetch` allows only https (or localhost) and requires the network permission. Plugins without the field keep full access and are labelled “Full access”.
+- The language layer only swaps text nodes and attributes from fixed dictionaries; it never evaluates strings.
 
 ## Also reviewed (19.4: learning hub)
 - The hub, paths and study guides are static data and UI that read lesson metadata and per-profile counters in localStorage; they make no network requests and run no user code.

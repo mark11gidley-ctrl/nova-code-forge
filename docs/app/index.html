@@ -265,6 +265,8 @@
 <script src="guides17.js"></script>
 <script src="plugin-gallery.js"></script>
 <script src="plugin-gallery2.js"></script>
+<script src="plugin-gallery3.js"></script>
+<script src="plugin-gallery4.js"></script>
 <script src="learn-data.js"></script>
 <script src="paths194.js"></script>
 <script src="marked.umd.js"></script>
@@ -1024,7 +1026,8 @@ addEventListener('focus', () => { if (S.rootPath) { refreshTree(); refreshGitSoo
 /* ---------------- boot ---------------- */
 window.MonacoEnvironment = { getWorkerUrl: () => URL.createObjectURL(new Blob([`self.MonacoEnvironment={baseUrl:'${new URL('.', location.href).href}'};importScripts('${new URL('vs/base/worker/workerMain.js', location.href).href}');`], { type: 'text/javascript' })) };
 require.config({ paths: { vs: 'vs' } });
-require(['vs/editor/editor.main'], async () => {
+const __NLS = store.get('fc.lang', 'en'); // Monaco's own menus follow the app language (loaded before the editor)
+const __boot = () => require(['vs/editor/editor.main'], async () => {
   monaco.editor.defineTheme('night-city', { base: 'vs-dark', inherit: true,
     rules: [{ token: 'comment', foreground: '7a6aa8', fontStyle: 'italic' }, { token: 'keyword', foreground: 'ff2a6d' }, { token: 'string', foreground: '05d9e8' }, { token: 'number', foreground: 'fcee0a' },
       { token: 'type', foreground: '00ff9f' }, { token: 'delimiter', foreground: 'ff9e00' }, { token: 'tag', foreground: 'ff2a6d' }, { token: 'attribute.name', foreground: 'fcee0a' }],
@@ -1059,6 +1062,7 @@ require(['vs/editor/editor.main'], async () => {
   if (CFG.restoreSession) { for (const p of sess.open || []) if (S.files.has(p)) await openFile(p); if (sess.active && S.files.has(sess.active)) await openFile(sess.active); }
   renderWelcome();
 });
+if (__NLS === 'es' || __NLS === 'ja') require(['vs/nls.messages.' + __NLS], __boot, __boot); else __boot();
 </script>
 <script src="features.js"></script>
 <script src="features2.js"></script>
@@ -1081,5 +1085,12 @@ require(['vs/editor/editor.main'], async () => {
 <script src="accounts19.js"></script>
 <script src="learn194.js"></script>
 <script src="plugins.js"></script>
+<script src="i18n195.js"></script>
+<script src="i18n-ui.js"></script>
+<script src="i18n-settings.js"></script>
+<script src="i18n-commands.js"></script>
+<script src="i18n-content.js"></script>
+<script src="i18n-more.js"></script>
+<script src="i18n-tracks.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
 </html>
