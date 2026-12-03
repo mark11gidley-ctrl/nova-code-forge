@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.9 (first published in 16.0)
+# Security audit — Nova Code Forge 19.9.1 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,11 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 19.9.1: fixes and reference tools
+
+- 19.9.1 corrects one quiz question, adds translations and two cheat-sheet dialogs. It adds no new permissions, no new network access and no new plugin API.
+- The local app server now answers a missing file with a plain 404 instead of an unhandled error. The Linux tar.gz keeps its executable permissions.
 
 ## 19.9: lessons only
 

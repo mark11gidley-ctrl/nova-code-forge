@@ -14,7 +14,7 @@
     [`Why does this crash?${c('age = input("Age? ")\nprint(age + 1)')}`, ['input returns a string; convert with int()', 'print needs brackets', 'age is reserved', 'input needs two arguments'], 0, 'int(input(...)) turns the text into a number.'],
     [`What is wrong?${c('for i in range(len(items)):\n    if items[i] == target:\n        return i\n    return -1')}`, ['range is wrong', 'return -1 is inside the loop, so only the first item is checked', 'items[i] is invalid', 'nothing'], 1, 'Dedent return -1 so it runs after the loop.'],
     [`Why does the list grow forever?${c('nums = [1, 2, 3]\nfor n in nums:\n    nums.append(n * 2)')}`, ['append is wrong', 'you are adding to the list you are looping over', 'n * 2 is invalid', 'lists can’t hold numbers'], 1, 'Loop over a copy (nums[:]) or build a new list.'],
-    [`Why is this always False?${c('if name == "Ada" or "Grace":')}`, ['It is always True: "Grace" alone is truthy', 'or is not Python', 'strings need single quotes', 'nothing is wrong'], 0, 'Write name == "Ada" or name == "Grace", or name in ("Ada", "Grace").'],
+    [`Why is this condition always True?${c('if name == "Ada" or "Grace":')}`, ['It is always True: "Grace" alone is truthy', 'or is not Python', 'strings need single quotes', 'nothing is wrong'], 0, 'Write name == "Ada" or name == "Grace", or name in ("Ada", "Grace").'],
     [`What happens?${c('def add(item, bag=[]):\n    bag.append(item)\n    return bag')}`, ['a new list each call', 'the same list is shared between calls', 'a syntax error', 'bag is None'], 1, 'Use bag=None and create the list inside.'],
   ]);
   Q('cloud', 'Quiz: Cloud & deployment', 'Getting code onto the internet.', [
