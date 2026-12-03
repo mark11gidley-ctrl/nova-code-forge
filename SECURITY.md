@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 16.0
+# Security audit — Nova Code Forge 17.0 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -21,6 +21,12 @@ Nova Code Forge is a code editor, so by design the editor page can read and writ
 | 4 | Low | No permission policy (camera, location, notifications could be requested by previews). | **Fixed**: all denied; only the editor may use the clipboard. |
 | 5 | Low | The Markdown tool tried to sanitise HTML with regular expressions (bypassable with `<img/onerror=…>`), inside the editor page. | **Fixed**: output now renders in a fully sandboxed iframe with scripts disabled. |
 | 6 | Low | No Content-Security-Policy. | **Partly fixed**: `object-src 'none'; base-uri 'self'; frame-ancestors 'none'` on the editor. A strict `script-src` is not possible yet because Monaco and the editor use inline scripts and `eval`; this is a known limit. |
+
+## Also reviewed (17.0)
+- **Chrome extension:** Manifest V3 with only `storage`, `unlimitedStorage` and `contextMenus`; the app runs in a sandboxed page, with no host permissions and no remote code. Nothing to change.
+- **Web/PWA build:** the service worker caches only same-origin files; no secrets, tokens or analytics are included. The online version runs entirely in the visitor's browser.
+- **Secrets scan:** no keys, tokens or private keys found in source, scaffolds or docs.
+- **New 17.0 code:** the security tools only read text typed or pasted by the user and render results with `textContent`; no network calls.
 
 ## Accepted risks (by design)
 - **File and process access.** `fs:*`, `proc:*` and `sql:query` accept any path or command from the editor page. That is what a code editor and terminal are. The protection is that only the editor page can call them (finding 1) and untrusted content is sandboxed.
