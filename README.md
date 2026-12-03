@@ -12,19 +12,34 @@
 
 <p align="center">
   <b>Write code and learn to code in the same place.</b><br>
-  A fast desktop editor built on the same engine as VS Code, with a full coding school inside it:<br>
-  2,968 lessons in JavaScript and Python, a debugger, 93 developer tools, 151 guides and plugins.
+  A fast desktop editor built on the engine behind VS Code, with a complete coding school inside it:<br>
+  <b>2,968 lessons</b> in JavaScript, Python, Lua and SQL at <b>five difficulty levels</b>, a hands-on <b>cybersecurity &amp; ethical-hacking</b> curriculum,<br>
+  a debugger, <b>93 developer tools</b>, <b>151 guides</b>, plugins and learner profiles. Free, offline, no account needed.
 </p>
 
 <p align="center">
-  <a href="https://mark11gidley-ctrl.github.io/nova-code-forge/"><b>🌐 Website &amp; download page</b></a> ·
-  <a href="#-download">Download</a> ·
-  <a href="#-features">Features</a> ·
-  <a href="#-learn-to-code">Learn to code</a> ·
-  <a href="#-plugins">Plugins</a> ·
-  <a href="#%EF%B8%8F-keyboard-shortcuts">Shortcuts</a> ·
-  <a href="#-faq">FAQ</a>
+  <a href="https://mark11gidley-ctrl.github.io/nova-code-forge/"><b>🌐 Website</b></a> ·
+  <a href="https://mark11gidley-ctrl.github.io/nova-code-forge/app/index.html"><b>▶ Try it in your browser</b></a> ·
+  <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/latest"><b>⬇ Download</b></a> ·
+  <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/issues">🐞 Report a bug</a>
 </p>
+
+---
+
+## 📑 Contents
+
+[At a glance](#-at-a-glance) · [Download](#-download) · [Screenshots](#-screenshots) · [Editor features](#-features) · [Learn to code](#-learn-to-code) · [Five levels](#-five-difficulty-levels) · [Cybersecurity](#%EF%B8%8F-cybersecurity--ethical-hacking) · [Profiles](#-profiles--sync) · [Plugins](#-plugins) · [Shortcuts](#%EF%B8%8F-keyboard-shortcuts) · [Privacy](#-privacy) · [Versions](#%EF%B8%8F-version-history) · [FAQ](#-faq)
+
+---
+
+## 🔥 At a glance
+
+| | | |
+|:--|:--|:--|
+| 🎓 **2,968 lessons**<br><sub>284 tracks, every one auto-checked</sub> | 🪜 **5 difficulty levels**<br><sub>Beginner → Expert, filterable</sub> | 🛡️ **Ethical hacking**<br><sub>300+ defensive lessons, labs &amp; quizzes</sub> |
+| 🌙 **Real Lua 5.3**<br><sub>198 lessons run in the app</sub> | 🗄️ **SQL that is checked**<br><sub>real queries, real results</sub> | 🧠 **110 quizzes**<br><sub>incl. predict-the-output</sub> |
+| 🐞 **Debugger**<br><sub>JavaScript &amp; Python</sub> | 🧰 **93 dev tools**<br><sub>JSON, regex, JWT, cron, HTTP…</sub> | 📖 **151 guides**<br><sub>cheat sheets &amp; how-tos</sub> |
+| 🧩 **Plugins**<br><sub>one `forge` API, 11 in the gallery</sub> | 👤 **Profiles**<br><sub>per-learner progress, optional sync</sub> | 🔒 **Private**<br><sub>offline, no tracking, no telemetry</sub> |
 
 ---
 
@@ -76,6 +91,21 @@ Your files, progress and settings are saved in the browser. The extension runs t
 
 ---
 
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/lessons-levels.png" alt="The lesson list with five difficulty levels, language filters, XP and streak"><br><sub><b>Pick a level and a language</b> — 2,968 lessons, progress per level, XP and streaks.</sub></td>
+<td width="50%"><img src="docs/screenshots/lesson-check.png" alt="A lesson with instructions, a starter file and automatic tests"><br><sub><b>Write, press F5, get told exactly what failed</b> — plus hints, a solution and a Smart Tutor.</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/security-course.png" alt="The Ethical Hacking Methodology course"><br><sub><b>Security the legal way</b> — permission, scope and rules of engagement come first.</sub></td>
+<td><img src="docs/screenshots/profiles.png" alt="Profiles and sync dialog"><br><sub><b>Profiles</b> — each learner keeps their own progress; sync only to a server you run.</sub></td>
+</tr>
+</table>
+
+---
+
 ## ✨ Features
 
 <table>
@@ -83,14 +113,15 @@ Your files, progress and settings are saved in the browser. The extension runs t
 <td width="50%" valign="top">
 
 ### 🖊️ A real code editor
-- The **Monaco** engine from VS Code: IntelliSense, multi-cursor, minimap, folding, find & replace across files
-- **Run any file** with F5 — JavaScript, Python, HTML (live preview), shell scripts, Go, Ruby and more
+- The **Monaco** engine from VS Code: IntelliSense, multi-cursor, minimap, folding, find &amp; replace across files
+- **Run any file** with F5 — JavaScript, Python, Lua, HTML (live preview), shell scripts, Go, Ruby and more
 - Built-in **terminal** (PowerShell on Windows, your shell on macOS/Linux)
 - **Git**: stage, commit, branch, stash, blame, file history, diffs
 - **Prettier** formatting and **Emmet**
-- Split view, tabs you can pin, bookmarks, local history, clipboard history
+- Split view, pinned tabs, bookmarks, local history, clipboard history
 - 10 colour themes, a **theme maker**, zen mode, presentation mode
 - 170 settings and fully custom keyboard shortcuts
+- **483 commands** in one searchable palette (F1)
 
 </td>
 <td width="50%" valign="top">
@@ -98,8 +129,9 @@ Your files, progress and settings are saved in the browser. The extension runs t
 ### 🐞 Debug and understand
 - A **debugger for JavaScript and Python**: breakpoints, step over/into/out, variables, watch, call stack
 - **Explain My Code** reads your code line by line in plain English
-- **Learning hovers** explain keywords like `map`, `range` or `await` when you hover
+- **Learning hovers** explain keywords like `map`, `range` or `await` as you hover
 - **Error explainer** turns scary messages into plain language
+- **Smart Tutor** diagnoses a failed check and answers questions offline (optional AI with your own key)
 - Sorting **algorithm visualizer** with comparison and swap counts
 - **Outline** view and current symbol in the status bar
 
@@ -116,13 +148,13 @@ Plus an **HTTP client** (like a mini Postman), a **SQLite browser**, and a live 
 </td>
 <td valign="top">
 
-### 🗂️ Stay organised
+### 🏗️ Build real things
+- **18 tested starter apps** (Ctrl+Alt+B): to-do app, API, CLI tools and more
+- **App Blueprint**, UI component gallery, schema designer, design tokens
+- Project **health check** and ship checklist
 - **To-do list** and **notes** for every project
-- **Coding-time tracker** in the status bar
 - **Code snapshots**: turn code into a shareable image
-- TODO / FIXME highlighting
 - Markdown preview, table of contents, word count and reading time
-- Export and import all your progress
 
 </td>
 </tr>
@@ -136,21 +168,64 @@ The learning area turns the editor into a school. Every lesson has instructions,
 
 | | |
 |---|---|
-| 📚 **2,968 lessons** in **187 tracks** | Foundations, Modern JavaScript, Python, SQL, then practice tracks from Strings and Loops to Graphs, Dynamic Programming, Linked Lists, Statistics and Interview Classics |
+| 📚 **2,968 lessons** in **284 tracks** | Foundations, Modern JavaScript, Python, Lua, SQL, then practice tracks from Strings and Loops to Graphs, Dynamic Programming, Linked Lists, Statistics and Interview Classics |
 | 🔁 **Every problem in two languages** | Solve it in JavaScript, then in Python (or the other way round) and compare |
-| 🗺️ **9 learning paths** | JavaScript from zero · Python from zero · Web developer · Data & SQL · Interview prep · Algorithms · Maths & science · Games & puzzles · Concepts |
-| 🧠 **51 quizzes** | Including “Predict the output” and “Spot the bug” drills |
+| 🌙 **Lua that really runs** | 198 Lua lessons executed by real Lua 5.3 inside the app (Fengari) |
+| 🗄️ **SQL that really runs** | Queries execute against a real database and the *results* are checked, so there is no cheating by hard-coding |
+| 🗺️ **9 learning paths** | JavaScript from zero · Python from zero · Web developer · Data &amp; SQL · Interview prep · Algorithms · Maths &amp; science · Games &amp; puzzles · Concepts |
+| 🧠 **110 quizzes** | Including “Predict the output” and “Spot the bug” drills |
 | 🔁 **Spaced review** | Solved lessons come back after 1, 3, 7, 14, 30 and 60 days so you remember them |
-| 🐛 **Debugging Drills** | 24 find-and-fix lessons (12 common bugs × JavaScript and Python) |
+| 🐛 **Debugging Drills** | Find-and-fix lessons: 12 common bugs × JavaScript and Python |
 | 🧭 **Help under every lesson** | Difficulty and time estimate, concepts-used hint, line-by-line solution explanation, try-your-own-input, solve it in the other language |
+| 📝 **Notes, flags and bookmarks** | Keep notes per lesson, flag the hard ones, resume where you stopped (Ctrl+Alt+G to jump anywhere) |
 | ⏱️ **Timed challenges** | Race the clock; best times are saved |
 | 🎮 **Learning games** | Binary Blitz · Spot the Big-O · Bug Spotter |
-| 🃏 **Flashcards & typing practice** | Spaced-repetition cards and code typing drills |
-| 📊 **Progress dashboard** | Activity heatmap, XP, levels, streaks, 20 achievements |
+| 🃏 **Flashcards &amp; typing practice** | Spaced-repetition cards and code typing drills |
+| 📊 **Progress dashboard** | Activity heatmap, XP, levels, streaks, achievements, weekly report |
 | 📜 **Certificates** | A certificate image for every finished track or path |
-| 📖 **151 guides & an 88-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
+| 📖 **151 guides &amp; an 88-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
+| 🎓 **32 short courses** | TypeScript, Java, C#, C/C++, Go, Rust, Lua, Linux, networking, app building and the security courses below |
 
 > **Tip:** press **Ctrl+Alt+Y** for learning paths, **Ctrl+Alt+Q** to find any lesson, and **F5** to check your answer.
+
+---
+
+## 🪜 Five difficulty levels
+
+Every JavaScript, Python, Lua and SQL lesson is tagged **Beginner · Easy · Medium · Hard · Expert**, so you can start where you are and climb.
+
+| Level | You are… | Example |
+|---|---|---|
+| 🟦 **Beginner** | Brand new | Return a value, add two numbers, check even/odd |
+| 🟩 **Easy** | Comfortable with the basics | Loops over arrays, counting, string clean-up |
+| 🟧 **Medium** | Solving problems | Hash maps, two pointers, sorting with a comparator |
+| 🟥 **Hard** | Thinking in algorithms | Sliding windows, graphs, intervals, binary search on answers |
+| 🟪 **Expert** | Interview- and contest-ready | Backtracking, dynamic programming, window functions, recursive SQL |
+
+Filter the lesson list by **level** and **language** with one click, see your progress for each level, and use hand-levelled ladders (Beginner Drills → Expert Challenges) in JavaScript, Python and Lua.
+
+---
+
+## 🛡️ Cybersecurity &amp; ethical hacking
+
+A defensive, legal curriculum for people who want to understand how attacks work *in order to stop them*. Everything uses **made-up data, safe labs and your own code** — no working exploits, no real targets.
+
+- **Courses**: Cybersecurity · Ethical Hacking Methodology · Networking for Security · Linux for Security · Web Application Security · Web App Testing (Lab) · Cryptography · Cryptography for Practitioners · Secure Coding · Blue Team &amp; SOC · Security Operations · Forensics &amp; Incident Response · Incident Response in Practice · Malware Analysis Concepts · Windows &amp; Active Directory Defence · Cloud Security · Privacy &amp; Data Protection · Social Engineering Defence · Mobile &amp; IoT Basics · Bug Bounty &amp; Responsible Disclosure
+- **Practice tracks in JavaScript, Python and Lua**: Cybersecurity · Web Security · Crypto Concepts · Log Forensics · Network Protocol Parsing · Incident Triage · Recon &amp; Scope · Risk &amp; Reporting (CVSS) · Secure Input · Password &amp; Auth Defense · Cloud &amp; Config Audit · Forensics &amp; Malware Concepts
+- **Security tools** in the toolbox, plus **guides**: CVSS scoring, log patterns that point to attacks, a web hardening checklist, crypto do’s and don’ts, a SOC playbook, an incident-update template and the **rules-of-engagement checklist**
+- **Quizzes** for the security courses
+
+> ⚖️ Only test systems you own or have **written permission** to test. The curriculum teaches scope, authorisation and responsible disclosure first, and says why.
+
+---
+
+## 👤 Profiles &amp; sync
+
+Sharing a computer? **F1 → “Account: Profiles &amp; Sync”**.
+
+- **Profiles** keep each learner’s lesson progress, XP, streaks, reviews and saved code separate. Settings and project files stay shared.
+- Optional **PIN** (a convenience lock, not encryption), **export/import** a profile as a file.
+- Optional **sync to your own server**: run `node scripts/sync-server.mjs` on a machine you control, enter its HTTPS address and token, then push or pull. Nothing is ever sent anywhere unless you press those buttons, and only to the address you typed.
 
 ---
 
@@ -206,8 +281,15 @@ On macOS use **Cmd** wherever it says Ctrl. Press **F1** to search every one of 
 ## 🔒 Privacy
 
 - **Works offline.** Lessons are checked on your own computer.
-- **No account, no sign-in, no tracking, no telemetry.**
-- Your files, progress and statistics stay on your computer. The only network requests are the ones you make yourself (the HTTP client, or code you run).
+- **No account required, no tracking, no telemetry.** Profiles are local; sync is optional and goes only to a server you run.
+- Your files, progress and statistics stay on your computer. The only network requests are the ones you make yourself (the HTTP client, sync to your own server, optional AI with your own key, or code you run).
+- Security notes and the audit are in **[SECURITY.md](SECURITY.md)**.
+
+---
+
+## 🧭 Coming next
+
+More learning features and paths (a learning hub, placement test, skill map, weekly goals and level exams) and a big plugin expansion. Follow the **[releases page](https://github.com/mark11gidley-ctrl/nova-code-forge/releases)**.
 
 ---
 
@@ -268,6 +350,16 @@ No. Run the new installer over the old version. Your settings, lessons and progr
 <details><summary><b>Can I use my VS Code extensions?</b></summary>
 
 Not directly: Nova Code Forge has its own, simpler plugin system (see Plugins above). Most small extensions are easy to rewrite, because the API is a single `forge` object.
+</details>
+
+<details><summary><b>Do I need an account?</b></summary>
+
+No. Profiles are local to your computer. If you share a computer, create one profile per learner. Syncing to a server is optional and only works with a server you run yourself.
+</details>
+
+<details><summary><b>Is the cybersecurity content safe and legal?</b></summary>
+
+Yes. It teaches defence and methodology with made-up data and safe labs: no working exploits and no real targets. It also teaches why you must have written permission before testing anything.
 </details>
 
 <details><summary><b>Where is the source code?</b></summary>
