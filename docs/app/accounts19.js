@@ -3,7 +3,7 @@
    Profile data = the learning keys in localStorage; switching saves the live keys into the old profile's blob, loads the new one and reloads. */
 (() => {
   const REG = 'nf.profiles', ACT = 'nf.active', CLOUD = 'nf.cloud';
-  const LEARN = /^fc\.(done|lastLesson|reviews|activity|codetime|times|attempts|achievements|lesson\.|lnotes|lhard|certs|cards|typingBest|gameBest|stars|openTracks|lvFilter)/;
+  const LEARN = /^fc\.(done|lastLesson|reviews|activity|codetime|times|attempts|achievements|lesson\.|lnotes|lhard|certs|cards|typingBest|gameBest|stars|openTracks|lvFilter|solveLog|exam|weekGoal|journal|myLevel)/;
   const AVATARS = ['🧑‍💻', '🦊', '🐼', '🦉', '🐉', '🤖', '🧙', '🥷', '🚀', '🌙'];
   const ls = localStorage, rd = (k, d) => { try { return JSON.parse(ls.getItem(k)) ?? d; } catch { return d; } };
   const escA = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -72,7 +72,7 @@
         ${p.id === cur ? '' : `<button data-ac="switch" data-id="${p.id}">Switch</button>`}<button data-ac="export" data-id="${p.id}">Export</button><button data-ac="pin" data-id="${p.id}">${p.pin ? 'Change/clear PIN' : 'Set PIN'}</button><button data-ac="rename" data-id="${p.id}">Rename</button>${p.id === cur ? '' : `<button data-ac="del" data-id="${p.id}">Delete</button>`}</div>`).join('')}
       <h3>New profile</h3><div class="row"><input id="acName" placeholder="Name" maxlength="24" style="width:140px"> <select id="acAv">${AVATARS.map(a => `<option>${a}</option>`).join('')}</select> <button class="primary" data-ac="new">Create &amp; switch</button> <button data-ac="import">Import file…</button></div>
       <h3>Sync to your own server</h3><p class="info">Optional. Run <code>node scripts/sync-server.mjs</code> (see its header) on a machine you control, then enter its URL and token. Progress is sent only to that address. The token is stored on this device.</p>
-      <div class="row"><input id="acUrl" placeholder="https://sync.example.com" value="${escA(c.url)}" style="width:230px"> <input id="acTok" type="password" placeholder="token" value="${escA(c.token)}" style="width:130px"></div>
+      <div class="row"><input id="acUrl" placeholder="https://sync.example.com" value="${escA(c.url)}" style="width:230px"> <input id="acTok" type="password" class="acTok" placeholder="token" value="${escA(c.token)}" style="width:130px"></div>
       <div class="row"><button data-ac="push">⬆ Push active profile</button><button data-ac="pull">⬇ Pull into active profile</button></div><div id="acMsg" class="info"></div>`);
   }
   document.addEventListener('click', async e => {

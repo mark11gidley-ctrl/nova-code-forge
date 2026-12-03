@@ -18,7 +18,7 @@
   :focus-visible { outline:2px solid var(--acc); outline-offset:-2px; }
   code, pre { font-family:Consolas, "Cascadia Code", monospace; }
   pre { background:var(--bg); border:1px solid var(--line); padding:8px; border-radius:4px; overflow:auto; }
-  input[type=text], input[type=number], input:not([type]), textarea { width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--line); padding:4px 6px; border-radius:3px; font:inherit; }
+  input[type=text], input[type=number], input[type=password], input:not([type]), textarea { width:100%; background:var(--bg); color:var(--fg); border:1px solid var(--line); padding:4px 6px; border-radius:3px; font:inherit; }
   #app { display:grid; grid-template-columns:48px var(--sidew, 270px) 1fr; grid-template-rows:1fr 22px; height:100vh; }
   body.nosidebar #app { grid-template-columns:48px 0 1fr; } body.nosidebar #side { display:none; }
   body.zen #app { grid-template-columns:0 0 1fr; grid-template-rows:1fr 0; } body.zen #activity, body.zen #side, body.zen #status, body.zen #panel, body.zen #tabs { display:none !important; }
@@ -262,9 +262,11 @@
 <script src="lua-guides.js"></script>
 <script src="guides15.js"></script>
 <script src="guides16.js"></script>
+<script src="guides17.js"></script>
 <script src="plugin-gallery.js"></script>
 <script src="plugin-gallery2.js"></script>
 <script src="learn-data.js"></script>
+<script src="paths194.js"></script>
 <script src="marked.umd.js"></script>
 <script src="vendor/prettier.js"></script>
 <script src="vendor/prettier-babel.js"></script>
@@ -1077,6 +1079,7 @@ require(['vs/editor/editor.main'], async () => {
 <script src="features16.js"></script>
 <script src="levels19-ui.js"></script>
 <script src="accounts19.js"></script>
+<script src="learn194.js"></script>
 <script src="plugins.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
 </html>

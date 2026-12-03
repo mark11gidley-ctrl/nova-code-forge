@@ -14,7 +14,7 @@
   <b>Write code and learn to code in the same place.</b><br>
   A fast desktop editor built on the engine behind VS Code, with a complete coding school inside it:<br>
   <b>2,968 lessons</b> in JavaScript, Python, Lua and SQL at <b>five difficulty levels</b>, a hands-on <b>cybersecurity &amp; ethical-hacking</b> curriculum,<br>
-  a debugger, <b>93 developer tools</b>, <b>151 guides</b>, plugins and learner profiles. Free, offline, no account needed.
+  a debugger, <b>93 developer tools</b>, <b>157 guides</b>, plugins and learner profiles. Free, offline, no account needed.
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 |:--|:--|:--|
 | 🎓 **2,968 lessons**<br><sub>284 tracks, every one auto-checked</sub> | 🪜 **5 difficulty levels**<br><sub>Beginner → Expert, filterable</sub> | 🛡️ **Ethical hacking**<br><sub>300+ defensive lessons, labs &amp; quizzes</sub> |
 | 🌙 **Real Lua 5.3**<br><sub>198 lessons run in the app</sub> | 🗄️ **SQL that is checked**<br><sub>real queries, real results</sub> | 🧠 **110 quizzes**<br><sub>incl. predict-the-output</sub> |
-| 🐞 **Debugger**<br><sub>JavaScript &amp; Python</sub> | 🧰 **93 dev tools**<br><sub>JSON, regex, JWT, cron, HTTP…</sub> | 📖 **151 guides**<br><sub>cheat sheets &amp; how-tos</sub> |
+| 🐞 **Debugger**<br><sub>JavaScript &amp; Python</sub> | 🧰 **93 dev tools**<br><sub>JSON, regex, JWT, cron, HTTP…</sub> | 📖 **157 guides**<br><sub>cheat sheets &amp; how-tos</sub> |
 | 🧩 **Plugins**<br><sub>one `forge` API, 11 in the gallery</sub> | 👤 **Profiles**<br><sub>per-learner progress, optional sync</sub> | 🔒 **Private**<br><sub>offline, no tracking, no telemetry</sub> |
 
 ---
@@ -49,14 +49,14 @@ Grab the file for your computer from the **[download page](https://mark11gidley-
 
 | System | File | Notes |
 |---|---|---|
-| 🪟 **Windows 10 / 11** | [`NovaCodeForge-Setup-19.3.0.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-Setup-19.3.0.exe) | **Recommended.** Installer with Start menu entry, desktop shortcut and uninstaller. No admin rights needed. |
-| 🪟 Windows (portable) | [`NovaCodeForge-19.3.0-portable.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-portable.exe) | Runs from any folder or USB stick. |
-| 🍎 **macOS** (Apple Silicon: M1 and newer) | [`NovaCodeForge-19.3.0-mac-arm64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-mac-arm64.zip) | Unzip, drag to Applications. |
-| 🍎 macOS (Intel) | [`NovaCodeForge-19.3.0-mac-x64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-mac-x64.zip) | |
-| 🐧 **Linux** (any distro) | [`NovaCodeForge-19.3.0-linux-x86_64.AppImage`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-linux-x86_64.AppImage) | One file — make it executable and run it. |
-| 🐧 Debian / Ubuntu / Mint | [`NovaCodeForge-19.3.0-linux-amd64.deb`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-linux-amd64.deb) | `sudo apt install ./NovaCodeForge-19.3.0-linux-amd64.deb` |
-| 🐧 Linux archive | [`NovaCodeForge-19.3.0-linux-x64.tar.gz`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-19.3.0-linux-x64.tar.gz) | Extract and run `./nova-code-forge`. |
-| 🌐 **Chrome / Edge extension** | [`NovaCodeForge-Chrome-19.3.0.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.3.0/NovaCodeForge-Chrome-19.3.0.zip) | The editor and JavaScript lessons in your browser. See below. |
+| 🪟 **Windows 10 / 11** | [`NovaCodeForge-Setup-19.4.0.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-Setup-19.4.0.exe) | **Recommended.** Installer with Start menu entry, desktop shortcut and uninstaller. No admin rights needed. |
+| 🪟 Windows (portable) | [`NovaCodeForge-19.4.0-portable.exe`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-portable.exe) | Runs from any folder or USB stick. |
+| 🍎 **macOS** (Apple Silicon: M1 and newer) | [`NovaCodeForge-19.4.0-mac-arm64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-mac-arm64.zip) | Unzip, drag to Applications. |
+| 🍎 macOS (Intel) | [`NovaCodeForge-19.4.0-mac-x64.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-mac-x64.zip) | |
+| 🐧 **Linux** (any distro) | [`NovaCodeForge-19.4.0-linux-x86_64.AppImage`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-linux-x86_64.AppImage) | One file — make it executable and run it. |
+| 🐧 Debian / Ubuntu / Mint | [`NovaCodeForge-19.4.0-linux-amd64.deb`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-linux-amd64.deb) | `sudo apt install ./NovaCodeForge-19.4.0-linux-amd64.deb` |
+| 🐧 Linux archive | [`NovaCodeForge-19.4.0-linux-x64.tar.gz`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-19.4.0-linux-x64.tar.gz) | Extract and run `./nova-code-forge`. |
+| 🌐 **Chrome / Edge extension** | [`NovaCodeForge-Chrome-19.4.0.zip`](https://github.com/mark11gidley-ctrl/nova-code-forge/releases/download/v19.4.0/NovaCodeForge-Chrome-19.4.0.zip) | The editor and JavaScript lessons in your browser. See below. |
 
 🌐 **No install?** Use the **[web version](https://mark11gidley-ctrl.github.io/nova-code-forge/app/index.html)** in any browser (works on phones and tablets too; use your browser's menu → *Install app* to add it to your home screen). It has the lessons, editor, tools and Smart Tutor; Python lessons, the terminal and Git need the desktop app.
 
@@ -79,7 +79,7 @@ To check a download is genuine, compare its SHA-256 with the one GitHub shows ne
 <details>
 <summary><b>🌐 Install the Chrome / Edge extension</b></summary>
 
-1. Unzip `NovaCodeForge-Chrome-19.3.0.zip`.
+1. Unzip `NovaCodeForge-Chrome-19.4.0.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Click the toolbar icon (or press **Alt+Shift+N**) to open Nova Code Forge in a tab. Right-click selected text on any page → **Send selection to Nova Code Forge**.
@@ -172,7 +172,7 @@ The learning area turns the editor into a school. Every lesson has instructions,
 | 🔁 **Every problem in two languages** | Solve it in JavaScript, then in Python (or the other way round) and compare |
 | 🌙 **Lua that really runs** | 198 Lua lessons executed by real Lua 5.3 inside the app (Fengari) |
 | 🗄️ **SQL that really runs** | Queries execute against a real database and the *results* are checked, so there is no cheating by hard-coding |
-| 🗺️ **9 learning paths** | JavaScript from zero · Python from zero · Web developer · Data &amp; SQL · Interview prep · Algorithms · Maths &amp; science · Games &amp; puzzles · Concepts |
+| 🗺️ **30 learning paths** | Beginner-to-expert ladders, JavaScript/Python/Lua/SQL from zero, web developer, interview prep, algorithms, plus 11 security paths (ethical hacker, SOC analyst, web tester, forensics, crypto and more) |
 | 🧠 **110 quizzes** | Including “Predict the output” and “Spot the bug” drills |
 | 🔁 **Spaced review** | Solved lessons come back after 1, 3, 7, 14, 30 and 60 days so you remember them |
 | 🐛 **Debugging Drills** | Find-and-fix lessons: 12 common bugs × JavaScript and Python |
@@ -183,7 +183,7 @@ The learning area turns the editor into a school. Every lesson has instructions,
 | 🃏 **Flashcards &amp; typing practice** | Spaced-repetition cards and code typing drills |
 | 📊 **Progress dashboard** | Activity heatmap, XP, levels, streaks, achievements, weekly report |
 | 📜 **Certificates** | A certificate image for every finished track or path |
-| 📖 **151 guides &amp; an 88-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
+| 📖 **157 guides &amp; an 88-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
 | 🎓 **32 short courses** | TypeScript, Java, C#, C/C++, Go, Rust, Lua, Linux, networking, app building and the security courses below |
 
 > **Tip:** press **Ctrl+Alt+Y** for learning paths, **Ctrl+Alt+Q** to find any lesson, and **F5** to check your answer.
@@ -289,7 +289,7 @@ On macOS use **Cmd** wherever it says Ctrl. Press **F1** to search every one of 
 
 ## 🧭 Coming next
 
-More learning features and paths (a learning hub, placement test, skill map, weekly goals and level exams) and a big plugin expansion. Follow the **[releases page](https://github.com/mark11gidley-ctrl/nova-code-forge/releases)**.
+A big plugin expansion and **Spanish and Japanese** interface support. Follow the **[releases page](https://github.com/mark11gidley-ctrl/nova-code-forge/releases)**.
 
 ---
 
@@ -297,6 +297,7 @@ More learning features and paths (a learning hub, placement test, skill map, wee
 
 | Version | Highlights |
 |---|---|
+| **19.4** | 🎓 Learning Hub: what next? · find my level · level ladders · weekly goal & recap · level exam · focus timer · journal · 21 new learning paths (30 in all) · 6 study guides |
 | **19.3** | 👤 Accounts: local profiles, PIN, export/import, self-hosted sync · 🛡️ 261 new cybersecurity lessons (10 tracks · 40 Lua · 8 courses · 13 quizzes) |
 | **19.2** | 🎚️ Five difficulty levels · level/language filters · 120 new lessons (JS, Python, Lua, SQL × 5 levels) · 6 guides |
 | **19.1** | 🌙 Run real Lua in lessons: 128 problems · 2 courses · 8 quizzes · 10 guides · 5 more security courses · 30 problems |
