@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 19.1 (first published in 16.0)
+# Security audit — Nova Code Forge 19.2 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -45,3 +45,6 @@ Nova Code Forge is a code editor, so by design the editor page can read and writ
 
 ## Reporting
 Found something? Open a GitHub issue (for anything low-risk) or use GitHub's private vulnerability reporting on the repository.
+
+## Also reviewed (19.2: levels)
+The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).

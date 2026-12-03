@@ -9,7 +9,8 @@
   for (const [k, label, type, opts, def, cat] of NEW) { SETTINGS.push([k, label, type, opts]); DEF[k] = def; SETTING_CAT[k] = cat; }
   CFG = { ...DEF, ...CFG };
   document.head.insertAdjacentHTML('beforeend', `<style>
-    .diff { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; color:#fff; } .diff.Easy { background:#1f8a4c; } .diff.Medium { background:#b7791f; } .diff.Hard { background:#b83232; }
+    .diff { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; color:#fff; } .diff.Beginner { background:#2b8fb5; } .diff.Easy { background:#1f8a4c; } .diff.Medium { background:#b7791f; } .diff.Hard { background:#b83232; } .diff.Expert { background:#7b3fb8; }
+    .lvbar { padding:6px 8px; } .lvbar button.lvchip { font-size:11px; padding:1px 7px; margin:1px; } .lvbar button.lvchip.on { background:var(--accent,#3a7bd5); color:#fff; } .lvprog { margin-top:4px; line-height:1.9; } [data-lesson][hidden], details[hidden] { display:none !important; }
     #lTools { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } #lTools button { font-size:12px; padding:3px 9px; }
     #tryBox { margin:6px 0; } #tryBox input { width:100%; } #tryOut { white-space:pre-wrap; overflow-wrap:anywhere; margin:4px 0; }
     #nextUp { border:1px solid var(--ok); border-radius:8px; padding:8px 10px; margin:10px 0; } #nextUp .row { padding:4px 0 0; }
@@ -26,13 +27,8 @@
 
   /* ---------- difficulty ---------- */
   function difficulty(L) {
-    const len = (L.solution || '').replace(/\s+/g, ' ').length, track = L.track.replace(/^(JS|Python) Practice · /, '');
-    let score = len < 170 ? 0 : len < 380 ? 1 : 2;
-    if (/Dynamic|Graph|Backtrack|Heap|Interview|Trees|Parsing|Combinator|Sliding|Linked/i.test(track)) score = Math.max(score, 1);
-    if (/^(Foundations|Loops|Math|Strings|Arrays|Objects|Everyday|Text Formatting|Logic)/i.test(track) && len < 300) score = Math.min(score, 0);
-    if (/Foundations|Core skills|Modern|Python$|SQL/.test(track) && !/^(jsp|pyp)-/.test(L.id)) score = Math.min(score, 1);
-    const name = ['Easy', 'Medium', 'Hard'][score];
-    return { name, minutes: [5, 12, 25][score] };
+    const name = window.levelOf(L) || 'Medium';
+    return { name, minutes: window.LEVEL_MINUTES[window.LEVELS.indexOf(name)] };
   }
 
   /* ---------- concepts used by the reference solution ---------- */
@@ -82,7 +78,7 @@
     $('#nextUp')?.remove();
     const sameTrack = LESSONS.filter(x => x.track === L.track && !S.done.has(x.id)), idx = LESSONS.indexOf(L), next = LESSONS.slice(idx + 1).find(x => x.track === L.track && !S.done.has(x.id)) || sameTrack[0];
     const other = counterpart(L), canOther = other && !S.done.has(other.id) && (!isPy(other) || IS_DESK), d = difficulty(L);
-    const harder = LESSONS.find(x => isCoded(x) && x.lang === L.lang && !S.done.has(x.id) && x.id !== L.id && difficulty(x).name === (d.name === 'Easy' ? 'Medium' : 'Hard') && x.track.replace(/^(JS|Python) Practice · /, '') === L.track.replace(/^(JS|Python) Practice · /, ''));
+    const harder = LESSONS.find(x => isCoded(x) && x.lang === L.lang && !S.done.has(x.id) && x.id !== L.id && difficulty(x).name === window.LEVELS[Math.min(4, window.LEVELS.indexOf(d.name) + 1)] && d.name !== 'Expert' && x.track.replace(/^(JS|Python) Practice · /, '') === L.track.replace(/^(JS|Python) Practice · /, ''));
     const rows = [next && `<button data-golesson="${next.id}">➡ Next in this track: ${esc(next.title)}</button>`, canOther && `<button data-golesson="${other.id}">🌐 Now solve it in ${isPy(other) ? 'Python' : 'JavaScript'}</button>`, harder && `<button data-golesson="${harder.id}">⬆ A harder one: ${esc(harder.title)}</button>`, `<button id="ltExplain">💬 Explain the solution</button>`].filter(Boolean);
     $('#lesson').insertAdjacentHTML('beforeend', `<div id="nextUp"><b>✔ Solved!</b> <span class="info">Difficulty: ${d.name}. What next?</span><div class="row">${rows.join('')}</div></div>`);
   }
@@ -103,7 +99,7 @@
   /* ---------- pick by difficulty ---------- */
   function byDifficulty() {
     $('#modal').style.display = 'flex'; const m = $('#modalBox'); m.className = 'box';
-    m.innerHTML = `<h2 style="margin-top:0">🎚️ Pick a difficulty</h2><p class="info">I will choose an unsolved coding lesson at that level.</p><div class="row">${['Easy', 'Medium', 'Hard'].map(n => `<button class="primary" data-diff="${n}">${n}</button>`).join('')}</div><div class="row" style="padding:12px 0 0"><button id="btnModalClose">Close (Esc)</button></div>`;
+    m.innerHTML = `<h2 style="margin-top:0">🎚️ Pick a difficulty</h2><p class="info">I will choose an unsolved coding lesson at that level.</p><div class="row">${window.LEVELS.map(n => `<button class="primary" data-diff="${n}">${n}</button>`).join('')}</div><div class="row" style="padding:12px 0 0"><button id="btnModalClose">Close (Esc)</button></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-diff]'); if (!b) return;
