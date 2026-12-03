@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 17.0 (first published in 16.0)
+# Security audit — Nova Code Forge 19.0 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -36,7 +36,8 @@ Nova Code Forge is a code editor, so by design the editor page can read and writ
 
 ## Dependencies
 - `npm audit --omit=dev`: **0 vulnerabilities** (the app has no runtime dependencies).
-- `npm audit` including dev tooling reports high advisories in **Electron 33** (end of life) and in build tools (`app-builder-lib`, `electron-updater`, `extract-zip`). The auto-updater is not used, and the build tools run only on the maintainer's machine, but **upgrading Electron to a supported major version is the most valuable remaining fix**. It is a large change (new Chromium, re-test of every platform) and is planned as its own release.
+- **Electron upgraded 33 → 45.6.0 (Chromium 156) in 18.0.** This clears the high-severity Electron advisories reported in 16.0. The renderer sandbox, IPC sender checks and permission lockdown were re-tested on the new engine.
+- Remaining `npm audit` items (moderate/high) are transitive dependencies of the **build tooling** (`minimatch`, `tar` inside electron-builder). They run only on the maintainer's machine while packaging, process the project's own files, and are not shipped inside the app. They will be cleared as electron-builder updates them.
 
 ## Reporting
 Found something? Open a GitHub issue (for anything low-risk) or use GitHub's private vulnerability reporting on the repository.
