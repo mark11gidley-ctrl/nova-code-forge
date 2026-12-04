@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 22.0 (first published in 16.0)
+# Security audit — Nova Code Forge 23.0 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,16 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 23.0: cloud lessons, Developer Mode and online tools
+
+- 23.0 adds lessons, quizzes, guides and glossary terms, plus a **Developer Mode** with network-capable tools: a GitHub console, Gist sync, saved API requests, a URL status checker and a DNS lookup. Nothing runs automatically; every request is started by the user.
+- **Developer Mode password:** chosen by the user in the app and never stored. Only a random salt and a PBKDF2-SHA-256 hash (200,000 rounds) are kept in local storage, with growing delays after wrong guesses and an automatic lock after 30 idle minutes. This is a **local convenience lock, not a security boundary**: anyone with access to the browser storage on that computer can reset it.
+- **GitHub token:** if the user chooses to enter one, it is kept in local storage on that computer only (lightly obscured, **not encrypted**) and sent only to api.github.com. The documentation tells users to use a fine-grained token with minimum scopes and an expiry, and offers a Forget button and a reset command.
+- **Gist sync** uploads study progress (completed lessons, notes, review state, exam scores) to a secret gist on the user’s own GitHub account. Settings, AI keys and the GitHub token are excluded. Pulling asks before overwriting local progress.
+- **Share links** put compressed code in the link itself (nothing is uploaded) and show shared code for review before anything is opened; shared code is never run automatically.
+- The **DNS lookup** sends the typed name to cloudflare-dns.com, and the **status checker** requests only URLs the user types. Both are described in the dialog.
+- All displayed values from the network and from shared links are HTML-escaped before display.
 
 ## 22.0: lessons, quizzes and study tools
 
