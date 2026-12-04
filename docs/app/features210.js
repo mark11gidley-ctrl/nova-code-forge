@@ -80,6 +80,7 @@
     $('#x210').addEventListener('click', () => clearInterval(timer));
     paint();
   }
+  window.__runExam210 = runExam;
   add('Learn: Exam Mode (20 questions, 20 minutes)', () => runExam(20, 20, '📝 Exam mode'));
   add('Learn: Skill Check (10 quick questions)', () => runExam(10, 8, '⚡ Skill check'));
 
