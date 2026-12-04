@@ -217,7 +217,7 @@
   }));
 
   /* ---------- Gist sync (your own GitHub, no server of ours) ---------- */
-  const SYNC_RE = /^fc\.(done|reviews|attempts|solveLog|achievements|lnotes|lhard|stars|myLevel|times|codetime|activity|leitner210|exams210|weak210|daily210|caps220|cards|bookmarks|journal|lastLesson|weekGoal|notes\.|note\.|lesson\.|todos\.)/;
+  const SYNC_RE = /^fc\.(snippets240|done|reviews|attempts|solveLog|achievements|lnotes|lhard|stars|myLevel|times|codetime|activity|leitner210|exams210|weak210|daily210|caps220|cards|bookmarks|journal|lastLesson|weekGoal|notes\.|note\.|lesson\.|todos\.)/;
   const SYNC_KEYS = () => Object.keys(localStorage).filter(k => SYNC_RE.test(k));
   const GID = 'fc.gistid230';
   async function gistPush() {
@@ -328,4 +328,5 @@
   add('Learn: Cloud and DevOps Labs (open first lesson)', () => { const l = LESSONS.find(x => x.track === 'Cloud and DevOps Labs · ' + (lang() === 'python' ? 'Python' : 'JavaScript')); if (l) openLesson(l.id); else toast('Cloud and DevOps Labs not found', 3000); });
   const lang = () => (S.lesson && S.lesson.lang === 'python') ? 'python' : 'javascript';
   add('Dev: Developer Mode Status', () => toast(isUnlocked() ? '🔓 Unlocked (locks after 30 idle minutes)' : cfg() ? '🔒 Locked' : 'Not set up yet: run “Dev: Unlock Developer Mode…” to create a password', 3500));
+  window.DEV230_API = { gate, box, esc, copy, net, touch, close, showResult, GEN, openScratch, add };
 })();
