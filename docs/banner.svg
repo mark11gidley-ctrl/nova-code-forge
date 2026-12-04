@@ -58,7 +58,7 @@
     <g transform="translate(416 342)"><rect width="156" height="40" rx="20" fill="#ffffff" fill-opacity=".06" stroke="#6b625a"/><text x="78" y="26" text-anchor="middle" fill="#e9e0d6">Plugins</text></g>
     <g transform="translate(584 342)"><rect width="160" height="40" rx="20" fill="#ffffff" fill-opacity=".06" stroke="#6b625a"/><text x="80" y="26" text-anchor="middle" fill="#e9e0d6">Profiles</text></g>
   </g>
-  <text class="f" x="74" y="412" font-size="17" fill="#a59b90">82 cheat sheets · SQL playground · Windows · macOS · Linux · Chrome &amp; Edge · offline · free</text>
+  <text class="f" x="74" y="412" font-size="17" fill="#a59b90">82 cheat sheets · Windows · macOS · Linux · Chrome · offline · free</text>
 
   <!-- editor window -->
   <g transform="translate(800 62)">
