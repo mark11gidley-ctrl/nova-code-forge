@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Nova Code Forge — a desktop code editor with a built-in coding school: 2,968 lessons, cybersecurity, 5 difficulty levels, plugins">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Nova Code Forge — a desktop code editor with a built-in coding school: 4,078 lessons, cybersecurity, 5 difficulty levels, plugins">
   <defs>
     <radialGradient id="bg" cx="78%" cy="0%" r="120%">
       <stop offset="0" stop-color="#5a2008"/><stop offset=".45" stop-color="#1a110c"/><stop offset="1" stop-color="#0b0807"/>
@@ -48,7 +48,7 @@
 
   <!-- stat chips -->
   <g class="f" font-size="19" font-weight="600">
-    <g transform="translate(72 290)"><rect width="168" height="40" rx="20" fill="#ff5a14" fill-opacity=".16" stroke="#ff7a3c"/><text x="84" y="26" text-anchor="middle" fill="#ffd9c2">2,968 lessons</text></g>
+    <g transform="translate(72 290)"><rect width="168" height="40" rx="20" fill="#ff5a14" fill-opacity=".16" stroke="#ff7a3c"/><text x="84" y="26" text-anchor="middle" fill="#ffd9c2">4,078 lessons</text></g>
     <g transform="translate(252 290)"><rect width="174" height="40" rx="20" fill="#7cc4ff" fill-opacity=".12" stroke="#5aa8e6"/><text x="87" y="26" text-anchor="middle" fill="#cfe9ff">5 skill levels</text></g>
     <g transform="translate(438 290)"><rect width="190" height="40" rx="20" fill="#2fbf71" fill-opacity=".13" stroke="#2fbf71"/><text x="95" y="26" text-anchor="middle" fill="#c9f2da">Ethical hacking</text></g>
     <g transform="translate(640 290)"><rect width="104" height="40" rx="20" fill="#b48cff" fill-opacity=".14" stroke="#9a6df0"/><text x="52" y="26" text-anchor="middle" fill="#e6d9ff">Lua</text></g>

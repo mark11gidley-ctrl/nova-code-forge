@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Map of Nova Code Forge: the editor, the coding school, Developer Mode and the web and cloud features">
+  <defs><style>.f{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.t{font-size:13px;fill:#d9c9b9}.h{font-size:17px;font-weight:700}</style>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff5a14"/></linearGradient></defs>
+  <rect width="1000" height="440" rx="18" fill="#17100c"/>
+  <text x="40" y="46" class="f" font-size="24" font-weight="700" fill="#ffd25a">What is inside Nova Code Forge</text>
+  <g class="f">
+    <rect x="380" y="170" width="240" height="100" rx="50" fill="url(#c)"/><text x="500" y="212" text-anchor="middle" font-size="20" font-weight="700" fill="#1a110c">Nova Code Forge</text><text x="500" y="236" text-anchor="middle" font-size="13" fill="#2a1a10">free · offline · no account</text>
+    <path d="M380 205H300M620 205H700M500 170V130M500 270V310" stroke="#ff8a1c" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="40" y="110" width="260" height="190" rx="14" fill="#241811" stroke="#ff8a1c" stroke-opacity=".5"/>
+    <text x="60" y="140" class="h" fill="#ffb627">🖊️ The editor</text>
+    <text x="60" y="166" class="t">Monaco engine (VS Code)</text><text x="60" y="188" class="t">JavaScript and Python debugger</text><text x="60" y="210" class="t">Themes, snippets, shortcuts</text><text x="60" y="232" class="t">Plugins with one forge API</text><text x="60" y="254" class="t">Windows · macOS · Linux · Chrome</text>
+    <rect x="700" y="110" width="260" height="190" rx="14" fill="#241811" stroke="#ff8a1c" stroke-opacity=".5"/>
+    <text x="720" y="140" class="h" fill="#ffb627">🎓 The coding school</text>
+    <text x="720" y="166" class="t">4,078 lessons in 321 tracks</text><text x="720" y="188" class="t">JavaScript · Python · Lua · SQL</text><text x="720" y="210" class="t">Five difficulty levels</text><text x="720" y="232" class="t">Cybersecurity and ethical hacking</text><text x="720" y="254" class="t">Quizzes, drills, learning paths</text>
+    <rect x="270" y="320" width="460" height="100" rx="14" fill="#241811" stroke="#ff8a1c" stroke-opacity=".5"/>
+    <text x="290" y="350" class="h" fill="#ffb627">🔐 Developer Mode (password-locked)</text>
+    <text x="290" y="376" class="t">100 toolbox tools · 82 cheat sheets · 67 config generators</text><text x="290" y="398" class="t">SQL playground · Snippet Vault · repo health check · release tracker</text>
+    <rect x="320" y="60" width="360" height="70" rx="14" fill="#241811" stroke="#ff8a1c" stroke-opacity=".5"/>
+    <text x="340" y="88" class="h" fill="#ffb627">🌐 Web and cloud</text>
+    <text x="340" y="112" class="t">Try it in the browser · optional Gist sync · 681-term glossary</text>
+  </g>
+</svg>

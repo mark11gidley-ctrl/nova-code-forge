@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mark11gidley-ctrl/nova-code-forge?style=for-the-badge&color=ff5a14&label=download"></a>
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-2b2622?style=for-the-badge">
-  <img alt="2,968 lessons" src="https://img.shields.io/badge/lessons-2%2C968-ffb627?style=for-the-badge">
+  <img alt="4,078 lessons" src="https://img.shields.io/badge/lessons-4%2C078-ffb627?style=for-the-badge">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-2fbf71?style=for-the-badge">
   <a href="https://github.com/mark11gidley-ctrl/nova-code-forge/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/mark11gidley-ctrl/nova-code-forge/total?style=for-the-badge&color=7cc4ff"></a>
 </p>
@@ -13,8 +13,8 @@
 <p align="center">
   <b>Write code and learn to code in the same place.</b><br>
   A fast desktop editor built on the engine behind VS Code, with a complete coding school inside it:<br>
-  <b>2,968 lessons</b> in JavaScript, Python, Lua and SQL at <b>five difficulty levels</b>, a hands-on <b>cybersecurity &amp; ethical-hacking</b> curriculum,<br>
-  a debugger, <b>93 developer tools</b>, <b>159 guides</b>, plugins and learner profiles. Free, offline, no account needed.
+  <b>4,078 lessons</b> in JavaScript, Python, Lua and SQL at <b>five difficulty levels</b>, a hands-on <b>cybersecurity &amp; ethical-hacking</b> curriculum,<br>
+  a debugger, <b>100 developer tools</b>, <b>218 guides</b>, plugins and learner profiles. Free, offline, no account needed.
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 ## 📑 Contents
 
-[At a glance](#-at-a-glance) · [Download](#-download) · [Screenshots](#-screenshots) · [Editor features](#-features) · [Learn to code](#-learn-to-code) · [Five levels](#-five-difficulty-levels) · [Cybersecurity](#%EF%B8%8F-cybersecurity--ethical-hacking) · [Profiles](#-profiles--sync) · [Plugins](#-plugins) · [Shortcuts](#%EF%B8%8F-keyboard-shortcuts) · [Privacy](#-privacy) · [Versions](#%EF%B8%8F-version-history) · [FAQ](#-faq)
+[At a glance](#-at-a-glance) · [What is inside](#%EF%B8%8F-what-is-inside) · [Download](#-download) · [Screenshots](#-screenshots) · [Editor features](#-features) · [Learn to code](#-learn-to-code) · [Five levels](#-five-difficulty-levels) · [Cybersecurity](#%EF%B8%8F-cybersecurity--ethical-hacking) · [Profiles](#-profiles--sync) · [Plugins](#-plugins) · [Shortcuts](#%EF%B8%8F-keyboard-shortcuts) · [Privacy](#-privacy) · [Versions](#%EF%B8%8F-version-history) · [FAQ](#-faq)
 
 ---
 
@@ -36,10 +36,20 @@
 
 | | | |
 |:--|:--|:--|
-| 🎓 **2,968 lessons**<br><sub>284 tracks, every one auto-checked</sub> | 🪜 **5 difficulty levels**<br><sub>Beginner → Expert, filterable</sub> | 🛡️ **Ethical hacking**<br><sub>300+ defensive lessons, labs &amp; quizzes</sub> |
+| 🎓 **4,078 lessons**<br><sub>321 tracks, every one auto-checked</sub> | 🪜 **5 difficulty levels**<br><sub>Beginner → Expert, filterable</sub> | 🛡️ **Ethical hacking**<br><sub>300+ defensive lessons, labs &amp; quizzes</sub> |
 | 🌙 **Real Lua 5.3**<br><sub>198 lessons run in the app</sub> | 🗄️ **SQL that is checked**<br><sub>real queries, real results</sub> | 🧠 **110 quizzes**<br><sub>incl. predict-the-output</sub> |
-| 🐞 **Debugger**<br><sub>JavaScript &amp; Python</sub> | 🧰 **93 dev tools**<br><sub>JSON, regex, JWT, cron, HTTP…</sub> | 📖 **159 guides**<br><sub>cheat sheets &amp; how-tos</sub> |
+| 🐞 **Debugger**<br><sub>JavaScript &amp; Python</sub> | 🧰 **100 dev tools**<br><sub>JSON, regex, JWT, cron, HTTP…</sub> | 📖 **218 guides**<br><sub>cheat sheets &amp; how-tos</sub> |
 | 🧩 **Plugins**<br><sub>one `forge` API, 11 in the gallery</sub> | 👤 **Profiles**<br><sub>per-learner progress, optional sync</sub> | 🔒 **Private**<br><sub>offline, no tracking, no telemetry</sub> |
+
+---
+
+## 🗺️ What is inside
+
+<p align="center"><img src="docs/graphic-map.svg" alt="Map of Nova Code Forge: editor, coding school, Developer Mode, web and cloud" width="100%"></p>
+
+<p align="center"><img src="docs/graphic-growth.svg" alt="Bar chart: lessons grow from 2,968 in 10.0 to 4,078 in 26.0" width="100%"></p>
+
+<p align="center"><img src="docs/graphic-devmode.svg" alt="Developer Mode by the numbers: 100 tools, 82 cheat sheets, 67 generators, 681 terms, 218 guides" width="100%"></p>
 
 ---
 
@@ -95,7 +105,7 @@ Your files, progress and settings are saved in the browser. The extension runs t
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/lessons-levels.png" alt="The lesson list with five difficulty levels, language filters, XP and streak"><br><sub><b>Pick a level and a language</b> — 2,968 lessons, progress per level, XP and streaks.</sub></td>
+<td width="50%"><img src="docs/screenshots/lessons-levels.png" alt="The lesson list with five difficulty levels, language filters, XP and streak"><br><sub><b>Pick a level and a language</b> — 4,078 lessons, progress per level, XP and streaks.</sub></td>
 <td width="50%"><img src="docs/screenshots/lesson-check.png" alt="A lesson with instructions, a starter file and automatic tests"><br><sub><b>Write, press F5, get told exactly what failed</b> — plus hints, a solution and a Smart Tutor.</sub></td>
 </tr>
 <tr>
@@ -140,7 +150,7 @@ Your files, progress and settings are saved in the browser. The extension runs t
 <tr>
 <td valign="top">
 
-### 🧰 93 developer tools
+### 🧰 100 developer tools
 JSON formatter and tree viewer · regex tester, explainer and library · Base64 · URL · hashes and HMAC · UUIDs · passwords · colours, palettes and contrast · timestamps and time zones · cron builder · subnet calculator · JWT decoder · CSV ↔ JSON ↔ Markdown · SQL formatter · JSON → TypeScript/Python types · Git command finder · test-data generator · and more.
 
 Plus an **HTTP client** (like a mini Postman), a **SQLite browser**, and a live **HTML/CSS/JS playground**.
@@ -168,7 +178,7 @@ The learning area turns the editor into a school. Every lesson has instructions,
 
 | | |
 |---|---|
-| 📚 **2,968 lessons** in **284 tracks** | Foundations, Modern JavaScript, Python, Lua, SQL, then practice tracks from Strings and Loops to Graphs, Dynamic Programming, Linked Lists, Statistics and Interview Classics |
+| 📚 **4,078 lessons** in **321 tracks** | Foundations, Modern JavaScript, Python, Lua, SQL, then practice tracks from Strings and Loops to Graphs, Dynamic Programming, Linked Lists, Statistics and Interview Classics |
 | 🔁 **Every problem in two languages** | Solve it in JavaScript, then in Python (or the other way round) and compare |
 | 🌙 **Lua that really runs** | 198 Lua lessons executed by real Lua 5.3 inside the app (Fengari) |
 | 🗄️ **SQL that really runs** | Queries execute against a real database and the *results* are checked, so there is no cheating by hard-coding |
@@ -183,7 +193,7 @@ The learning area turns the editor into a school. Every lesson has instructions,
 | 🃏 **Flashcards &amp; typing practice** | Spaced-repetition cards and code typing drills |
 | 📊 **Progress dashboard** | Activity heatmap, XP, levels, streaks, achievements, weekly report |
 | 📜 **Certificates** | A certificate image for every finished track or path |
-| 📖 **159 guides &amp; an 88-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
+| 📖 **218 guides &amp; a 681-term glossary** | Cheat sheets for JS, Python, TypeScript, SQL, Git, Docker, C#, Java, Go, Rust and more |
 | 🎓 **32 short courses** | TypeScript, Java, C#, C/C++, Go, Rust, Lua, Linux, networking, app building and the security courses below |
 
 > **Tip:** press **Ctrl+Alt+Y** for learning paths, **Ctrl+Alt+Q** to find any lesson, and **F5** to check your answer.
@@ -294,6 +304,8 @@ Shipped: **Spanish and Japanese** (F1 → Language), **78 plugins**, **Nova Clou
 ---
 
 ## 🗓️ Version history
+
+<p align="center"><img src="docs/graphic-timeline.svg" alt="Timeline of releases 22.0 to 26.0" width="100%"></p>
 
 | Version | Highlights |
 |---|---|

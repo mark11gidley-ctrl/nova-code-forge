@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Release timeline: 22.0 Grandmaster, 23.0 Cloud, 24.0 Developer Toolkit, 25.0 Systems and Algorithms, 26.0 Learner Feedback">
+  <defs><style>.f{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.v{font-size:20px;font-weight:800;fill:#ffd25a}.nm{font-size:14px;font-weight:700;fill:#fff}.d{font-size:12px;fill:#c9b8a8}</style></defs>
+  <rect width="1000" height="300" rx="18" fill="#17100c"/>
+  <text x="40" y="44" class="f" font-size="22" font-weight="700" fill="#ffb627">Recent releases</text>
+  <path d="M70 110H930" stroke="#ff8a1c" stroke-width="3"/>
+  <g class="f" text-anchor="middle">
+    <circle cx="110" cy="110" r="9" fill="#ff8a1c"/><text x="110" y="82" class="v">22.0</text><text x="110" y="145" class="nm">Grandmaster</text><text x="110" y="166" class="d">Algorithms II</text><text x="110" y="184" class="d">Build It Yourself</text><text x="110" y="202" class="d">Web security labs</text>
+    <circle cx="300" cy="110" r="9" fill="#ff8a1c"/><text x="300" y="82" class="v">23.0</text><text x="300" y="145" class="nm">Cloud</text><text x="300" y="166" class="d">Cloud and DevOps labs</text><text x="300" y="184" class="d">Developer Mode unlocked</text><text x="300" y="202" class="d">Gist sync</text>
+    <circle cx="500" cy="110" r="9" fill="#ff8a1c"/><text x="500" y="82" class="v">24.0</text><text x="500" y="145" class="nm">Developer Toolkit</text><text x="500" y="166" class="d">77 tools, 38 sheets</text><text x="500" y="184" class="d">Snippet Vault</text><text x="500" y="202" class="d">46 generators</text>
+    <circle cx="700" cy="110" r="9" fill="#ff8a1c"/><text x="700" y="82" class="v">25.0</text><text x="700" y="145" class="nm">Systems and Algorithms</text><text x="700" y="166" class="d">33 labs per language</text><text x="700" y="184" class="d">100 tools, 62 sheets</text><text x="700" y="202" class="d">Repo health check</text>
+    <circle cx="890" cy="110" r="11" fill="#ffd25a"/><text x="890" y="82" class="v">26.0</text><text x="890" y="145" class="nm">Learner Feedback</text><text x="890" y="166" class="d">15 more algorithm labs</text><text x="890" y="184" class="d">SQL playground</text><text x="890" y="202" class="d">82 cheat sheets</text>
+  </g>
+  <text x="500" y="270" text-anchor="middle" class="f" font-size="13" fill="#c9b8a8">All releases and their notes: github.com/mark11gidley-ctrl/nova-code-forge/releases</text>
+</svg>

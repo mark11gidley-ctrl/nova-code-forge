@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Developer Mode numbers: 100 tools, 82 cheat sheets, 67 generators, 681 glossary terms, 218 guides">
+  <defs><style>.f{font-family:'Segoe UI',Helvetica,Arial,sans-serif}.n{font-size:46px;font-weight:800;fill:#ffd25a}.l{font-size:14px;fill:#d9c9b9}</style></defs>
+  <rect width="1000" height="250" rx="18" fill="#17100c"/>
+  <text x="40" y="44" class="f" font-size="22" font-weight="700" fill="#ffb627">Developer Mode by the numbers</text>
+  <g class="f" text-anchor="middle">
+    <rect x="30" y="70" width="170" height="140" rx="14" fill="#241811"/><text x="115" y="130" class="n">100</text><text x="115" y="160" class="l">toolbox tools</text><text x="115" y="182" class="l">regex, JWT, cron, HMAC…</text>
+    <rect x="215" y="70" width="170" height="140" rx="14" fill="#241811"/><text x="300" y="130" class="n">82</text><text x="300" y="160" class="l">cheat sheets</text><text x="300" y="182" class="l">Git to Rust to SQL</text>
+    <rect x="400" y="70" width="170" height="140" rx="14" fill="#241811"/><text x="485" y="130" class="n">67</text><text x="485" y="160" class="l">config generators</text><text x="485" y="182" class="l">Docker, K8s, CI…</text>
+    <rect x="585" y="70" width="170" height="140" rx="14" fill="#241811"/><text x="670" y="130" class="n">681</text><text x="670" y="160" class="l">glossary terms</text><text x="670" y="182" class="l">plain-language</text>
+    <rect x="770" y="70" width="200" height="140" rx="14" fill="#241811"/><text x="870" y="130" class="n">218</text><text x="870" y="160" class="l">guides</text><text x="870" y="182" class="l">how-tos and checklists</text>
+  </g>
+  <text x="960" y="238" text-anchor="end" class="f" font-size="11" fill="#8a7a6c">The Developer Mode lock is a local convenience lock, not strong security.</text>
+</svg>
