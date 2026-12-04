@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 20.0 (first published in 16.0)
+# Security audit — Nova Code Forge 21.0 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,12 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 21.0: lessons, knowledge bases and study tools
+
+- 21.0 adds lessons, quizzes, guides, a glossary, learning paths and eight small dialogs (glossary search, flashcards, exam mode, skill check, weak-spot review, skill profile, daily challenge, study planner). It adds no new permissions, no new network access and no new plugin API.
+- The only data the new dialogs store is study progress (flashcard boxes, exam scores, missed-question counts, a daily-challenge streak), in the app’s local storage on the user’s own computer. Nothing is sent anywhere.
+- Lesson code runs in the same sandbox as before. Question and glossary text is inserted into dialogs from the app’s own bundled data, not from outside sources.
 
 ## 20.0: lessons and local tools
 
