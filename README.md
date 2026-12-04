@@ -51,6 +51,10 @@
 
 <p align="center"><img src="docs/graphic-devmode.svg" alt="Developer Mode by the numbers: 100 tools, 82 cheat sheets, 67 generators, 681 terms, 218 guides" width="100%"></p>
 
+<p align="center"><img src="docs/graphic-lesson-loop.svg" alt="How a lesson works: read, code, run tests, earn XP, review" width="100%"></p>
+
+<p align="center"><img src="docs/graphic-platforms.svg" alt="Windows, macOS, Linux, Chrome and Edge" width="100%"></p>
+
 ---
 
 ## ⬇ Download
@@ -201,6 +205,9 @@ The learning area turns the editor into a school. Every lesson has instructions,
 ---
 
 ## 🪜 Five difficulty levels
+
+<p align="center"><img src="docs/graphic-levels.svg" alt="Five difficulty levels from Beginner to Expert" width="100%"></p>
+
 
 Every JavaScript, Python, Lua and SQL lesson is tagged **Beginner · Easy · Medium · Hard · Expert**, so you can start where you are and climb.
 
