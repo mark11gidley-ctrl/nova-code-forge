@@ -1,4 +1,4 @@
-# Security audit — Nova Code Forge 25.0 (first published in 16.0)
+# Security audit — Nova Code Forge 26.0 (first published in 16.0)
 
 Scope: `main.js` (Electron main process), `preload.js` (the `window.desktop` bridge), the `forge://` protocol, the renderer code in `app/` (HTML injection paths, plugin loader, preview frames), build scripts, dependencies and a secrets scan.
 
@@ -48,6 +48,12 @@ Found something? Open a GitHub issue (for anything low-risk) or use GitHub's pri
 
 ## Also reviewed (19.2: levels)
 The level filters and badges only read lesson metadata and write one small setting (`fc.lvFilter`); all lesson text is inserted through the existing escaped renderers. The 120 new lessons are static data run by the existing sandboxed runners (JS worker, Python, Fengari for Lua, sqlite for SQL).
+
+## 26.0: SQL playground and more cheat sheets
+
+- 26.0 adds 15 labs and 20 cheat sheets (static text) and a **SQL playground**: a small in-memory SELECT engine that runs only on the user’s computer. It does not connect to any database and makes no network requests. Tables are whatever the user pastes into the dialog; nothing is saved.
+- No other feature changed. The network features remain those listed under 25.0 and 23.0, each started by the user.
+- The Developer Mode lock remains a **local convenience lock, not a security boundary**.
 
 ## 25.0: more tools, library, and public-GitHub checks
 
